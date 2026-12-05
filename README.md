@@ -1,28 +1,29 @@
-# Alëna AI — Android
+# Alëna AI
 
-Android-оболочка для Alëna AI 2.0. Интерфейс приложения находится в `app/src/main/assets/index.html`.
+**[Открыть Alëna AI в браузере](https://nnsnannwn-droid.github.io/Alena-AI/)**
 
-## Сборка APK
+Веб-версия приложения находится в файле [index.html](./index.html). Android-версия собирается автоматически через GitHub Actions.
 
-1. Открой вкладку **Actions** в этом репозитории.
-2. Выбери workflow **Build Alena AI APK**.
-3. Нажми **Run workflow** → **Run workflow**.
-4. Дождись зелёного статуса выполнения.
-5. Открой завершённый запуск и скачай артефакт **AlenaAI-debug-apk**.
-6. Внутри ZIP будет файл `app-debug.apk`.
+## Получить APK
 
-Workflow также запускается автоматически при каждом push в `main`.
+1. Открой вкладку **Actions**.
+2. Выбери **Build Alena AI APK**.
+3. Нажми **Run workflow**.
+4. После успешной сборки скачай артефакт **AlenaAI-debug-apk**.
 
-## ИИ-модели
+## Публикация веб-версии
 
-В приложении открой настройки → «Движок ИИ». Можно выбрать автоматический режим, Gemini API, совместимый с OpenAI endpoint или встроенный офлайн-режим. API-ключ вводится непосредственно в приложении; не публикуй его в репозитории.
+Чтобы ссылка выше открывала приложение, включи GitHub Pages:
+**Settings → Pages → Build and deployment → Deploy from a branch → main → /(root) → Save**.
 
-Для локального Ollama на компьютере укажи сетевой адрес компьютера в локальной сети вместо `localhost`, а не адрес самого телефона.
+После публикации веб-версия будет доступна по ссылке выше.
 
-## Технические параметры
+## Android
 
 - Package: `com.alenaai.app`
-- Min Android: 6.0 (API 23)
+- Minimum Android: 6.0 (API 23)
 - Target SDK: 35
 - Java: 17
 - Gradle: 8.9
+
+API-ключи ИИ добавляй только в настройках самого приложения, не в файлы репозитория.
