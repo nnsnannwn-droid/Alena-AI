@@ -1,6 +1,7 @@
 package com.alenaai.app
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.app.DownloadManager
 import android.content.Context
 import android.graphics.Color
@@ -98,8 +99,26 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun showExitConfirmation() {
+        AlertDialog.Builder(this)
+            .setMessage("Вы уверены что хотите выйти?")
+            .setNegativeButton("Отмена", null)
+            .setPositiveButton("Выйти") { _, _ -> finish() }
+            .show()
+    }
+
     @Deprecated("Deprecated in Android API")
     override fun onBackPressed() {
-        if (::webView.isInitialized && webView.canGoBack()) webView.goBack() else super.onBackPressed()
+        if (!::webView.isInitialized) {
+            showExitConfirmation()
+            return
+        }
+        webView.evaluateJavascript(
+            "window.handleAlenaBack ? window.handleAlenaBack() : 'exit'"
+        ) { result ->
+            if (result == "\"exit\"" || result == "null") {
+                showExitConfirmation()
+            }
+        }
     }
 }
