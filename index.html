@@ -54,11 +54,11 @@ textarea{flex:1;resize:none;border-radius:20px;padding:10px 14px;color:var(--tx)
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 12px);pointer-events:none;transition:transform .45s cubic-bezier(.2,.9,.3,1)}
 body.inchat #nav{transform:translateY(160%)}
 .pill{position:relative;isolation:isolate;pointer-events:auto;display:flex;align-items:center;width:100%;max-width:440px;height:66px;border-radius:33px;box-shadow:0 10px 30px rgba(60,20,80,.2);transition:box-shadow .45s}
-.pill::before{content:"";position:absolute;z-index:-1;left:50%;top:-30px;width:68px;height:68px;transform:translateX(-50%);border-radius:50%;background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(var(--bl)) saturate(1.5);backdrop-filter:blur(var(--bl)) saturate(1.5);transition:width .55s cubic-bezier(.2,.9,.3,1),height .55s cubic-bezier(.2,.9,.3,1),top .55s cubic-bezier(.2,.9,.3,1),border-radius .4s}
+.pill::before{content:"";position:absolute;z-index:0;left:50%;top:-30px;width:68px;height:68px;transform:translateX(-50%);border-radius:50%;background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(var(--bl)) saturate(1.5);backdrop-filter:blur(var(--bl)) saturate(1.5);transition:width .55s cubic-bezier(.2,.9,.3,1),height .55s cubic-bezier(.2,.9,.3,1),top .55s cubic-bezier(.2,.9,.3,1),border-radius .4s}
 body.menu-open .pill::before{width:min(92vw,400px);height:270px;top:-264px;border-radius:28px;box-shadow:0 16px 42px rgba(20,8,35,.22)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body.menu-open .pill::before{box-shadow:0 18px 48px rgba(0,0,0,.55)}}
 :root[data-theme="dark"] body.menu-open .pill::before{box-shadow:0 18px 48px rgba(0,0,0,.55)}
-.pill>button{flex:1;height:100%;border:0;background:none;color:var(--mu);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit;font-size:10px;transition:color .3s,transform .2s}
+.pill>button{position:relative;z-index:1;flex:1;height:100%;border:0;background:none;color:var(--mu);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit;font-size:10px;transition:color .3s,transform .2s}
 .pill>button.on{color:var(--ac)}.pill>button:active{transform:scale(.85)}.pill svg{width:24px;height:24px}
 .pill>#pl{position:relative;flex:0 0 68px;height:68px;margin:-30px 4px 0;border-radius:50%;color:var(--tx);overflow:visible}
 .ring{position:absolute;inset:0;border-radius:50%;background:var(--ring);animation:sp 3s linear infinite,hu 7s linear infinite;box-shadow:var(--ring-glow);transition:background .35s,box-shadow .35s}
