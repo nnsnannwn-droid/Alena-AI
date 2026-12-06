@@ -521,7 +521,7 @@ async function send(txt){txt=(txt||'').trim();if(!txt||busy||!ac)return;const t=
  if(t.id==='sec'){try{Notification.requestPermission()}catch(e){}}
  const ch=$('#mn .chips');if(ch)ch.remove();
  c.ms.push({role:'user',content:txt});if(c.ti==='Новый чат')c.ti=txt.slice(0,48);c.t=Date.now();addMsg('u',txt,c.ms.length-1);$('#in').value='';$('#in').style.height='auto';
- const b=addMsg('a','');b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';busy=true;$('#go').disabled=true;
+ const b=addMsg('a','',c.ms.length);b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';busy=true;$('#go').disabled=true;
  const ms=c.ms.slice(-16).map(m=>({...m}));while(ms[0].role!=='user')ms.shift();
  ms[0].content='[Инструкция: '+t.s+(MEM.length?'\nПамять пользователя (учитывай только если уместно): '+MEM.map(x=>'• '+x).join('; '):'')+(t.id==='fw'?' Текущие вкладки: '+T.map(x=>x.id+'='+x.n).join(', ')+'.':'')+' Сейчас: '+new Date().toString()+'. Отвечай по-русски, если не просят иначе.]\n\n'+ms[0].content;
  try{const r=await ask(ms,t.id==='sec'?tools:undefined,({text})=>{if(t.id!=='fw'){b.innerHTML=md(text);$('#mn').scrollTop=1e9}});c.ms.push({role:'assistant',content:r});typeHTML(b,t.id==='fw'?fwApply(r):md(r))}
