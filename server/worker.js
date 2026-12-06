@@ -8,7 +8,7 @@ export default {
     };
     if (request.method === "OPTIONS") return new Response(null, { headers: cors });
     const url = new URL(request.url);
-    if (request.method !== "POST" || !["/chat/completions", "/research"].includes(url.pathname.replace(/\\/$/, ""))) {
+    if (request.method !== "POST" || !["/chat/completions", "/research"].includes(url.pathname.replace(/\/$/, ""))) {
       return new Response(JSON.stringify({ error: "Use POST /v1/chat/completions or POST /research" }), { status: 404, headers: cors });
     }
     if (env.APP_TOKEN) {
@@ -23,7 +23,7 @@ export default {
     }
 
     // Web search: returns ranked excerpts and URLs; it does not claim to index the entire internet.
-    if (url.pathname.replace(/\\/$/, "") === "/research") {
+    if (url.pathname.replace(/\/$/, "") === "/research") {
       if (!env.TAVILY_API_KEY) {
         return new Response(JSON.stringify({ error: "Web search is not configured. Add TAVILY_API_KEY in Worker secrets." }), { status: 503, headers: cors });
       }
@@ -64,7 +64,7 @@ export default {
     if (!Array.isArray(body.messages) || body.messages.length === 0) {
       return new Response(JSON.stringify({ error: "messages array is required" }), { status: 400, headers: cors });
     }
-    const upstream = env.MODEL_BASE_URL.replace(/\\/$/, "") + "/chat/completions";
+    const upstream = env.MODEL_BASE_URL.replace(/\/$/, "") + "/chat/completions";
     try {
       const response = await fetch(upstream, {
         method: "POST",
