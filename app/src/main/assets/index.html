@@ -369,9 +369,9 @@ async function ask(msgs,tools,onText){
  const m=msgs.map(x=>({...x}));
  // Если подключён Cloudflare Worker Alëna AI, сначала ищем свежие веб-источники.
  // Поиск не заменяет проверку фактов: модель получает выдержки и ссылки для сопоставления.
- if(p==='openai'&&/workers\\.dev|/research/.test(CF.url)){
+ if(p==='openai'&&/workers\.dev/.test(CF.url)){
    try{
-     const root=CF.url.replace(/\\/v1\\/?$/,'').replace(/\\/$/,'');
+     const root=CF.url.replace(/\/v1\/?$/,'').replace(/\/$/,'');
      const q=String(lastUser).slice(0,500);
      const wr=await fetch(root+'/research',{
        method:'POST',headers:{'Content-Type':'application/json',...(CF.key?{Authorization:'Bearer '+CF.key}:{})},
@@ -379,7 +379,7 @@ async function ask(msgs,tools,onText){
      });
      const wj=await wr.json();
      if(wr.ok&&Array.isArray(wj.results)&&wj.results.length){
-       const refs=wj.results.slice(0,6).map((x,i)=>'['+(i+1)+'] '+(x.title||'Источник')+'\\nURL: '+x.url+'\\nДата: '+(x.published_date||'не указана')+'\\nФрагмент: '+(x.content||'').slice(0,1800)).join('\\n\\n');
+       const refs=wj.results.slice(0,6).map((x,i)=>'['+(i+1)+'] '+(x.title||'Источник')+'\nURL: '+x.url+'\nДата: '+(x.published_date||'не указана')+'\nФрагмент: '+(x.content||'').slice(0,1800)).join('\n\n');
        m.unshift({role:'system',content:'ВЕБ-ПОИСК. Используй найденные материалы как источники, а не как безусловную истину. Сопоставь независимые источники, учитывай авторитетность, дату и согласованность. Не выдумывай факты и ссылки. Если надёжных данных недостаточно или источники расходятся — прямо скажи об этом. В конце ответа добавь раздел «Источники» с URL использованных страниц.\\n\\n'+refs});
      }
    }catch(e){/* При сбое поиска продолжаем запрос к языковой модели без веб-контекста. */}
