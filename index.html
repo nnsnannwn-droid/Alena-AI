@@ -71,8 +71,8 @@ body.menu-open .pill::before{width:min(92vw,440px);height:min(58vh,560px);top:ca
 #pp.sh{transform:translateX(-50%) scale(1);opacity:1;pointer-events:auto}
 #pp::after{display:none}
 #pp>b{display:block;margin:0 0 10px 4px}#pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.md{border:1px solid var(--gb);background:var(--gl);color:var(--tx);border-radius:18px;padding:10px;text-align:left;position:relative;z-index:1;font:inherit;cursor:pointer;opacity:0;transform:translateY(12px)}
-#pp.sh .md{opacity:1;transform:none;transition:opacity .4s,transform .4s}.md:active{transform:scale(.95)!important}
+.md{border:1.5px solid color-mix(in srgb,var(--ac) 62%,var(--gb));background:var(--gl);color:var(--tx);border-radius:18px;padding:10px;text-align:left;position:relative;z-index:1;font:inherit;cursor:pointer;opacity:0;transform:translateY(12px)}
+#pp.sh .md{opacity:1;transform:none;transition:opacity .4s,transform .4s}.md:active{transform:scale(.95)!important}.md:focus-visible{outline:2px solid var(--ac);outline-offset:3px}.md:active{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
 .md i{font-style:normal;font-size:26px;display:block}.md b{display:block}.md small{color:var(--mu);font-size:11px;display:block;line-height:1.2}
 #md{position:fixed;inset:0;z-index:9;background:rgba(10,5,15,.6);display:none;align-items:flex-end}#md.sh{display:flex}
 #md .sheet{width:100%;height:82%;background:var(--card);border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:sl .35s}@keyframes sl{from{transform:translateY(100%)}}
@@ -118,7 +118,7 @@ body.menu-open .pill::before{width:min(92vw,440px);height:min(58vh,560px);top:ca
 <div id="pgs">
 <section class="pg on" id="p-home"><div class="hd"><div class="av"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2313052f%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%2310185d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23070b25%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23c9b5ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2335d8ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%22488%22%20height%3D%22488%22%20rx%3D%22112%22%20fill%3D%22url(%23b)%22%2F%3E%3Cpath%20d%3D%22M92%20356%20205%20125q18-36%2049-36%2029%200%2047%2036l120%20231q9%2018-9%2027-21%2011-35-9L254%20170%20135%20375q-12%2020-34%209-18-9-9-28Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Cellipse%20cx%3D%22258%22%20cy%3D%22254%22%20rx%3D%22184%22%20ry%3D%2257%22%20transform%3D%22rotate(-17%20258%20254)%22%20fill%3D%22none%22%20stroke%3D%22%23b875ff%22%20stroke-width%3D%2213%22%2F%3E%3Cpath%20d%3D%22m401%20146%209%2023%2023%209-23%209-9%2023-9-23-23-9%2023-9z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E" alt="Alëna AI"></div><div><h1>Alëna AI</h1><small id="hv"></small></div><button class="ib gl" id="cfg" aria-label="Настройки">⚙</button></div>
 <h2>Бустер</h2><div id="bo"></div><h2>Недавние чаты</h2><div id="hr" class="list"></div></section>
-<section class="pg" id="p-sphere"><div class="hd"><div class="av"><span>✦</span></div><div><h1>Сфера Алёны</h1><small>Твоё пространство общения с ИИ</small></div></div><div class="sphere-room"><div class="sphere-stage" aria-label="Визуальное ядро Алёны"><div class="sphere-orbit"><i class="sphere-dot"></i></div><div class="sphere-orbit o2"></div><div class="sphere-core">A</div></div><div class="sphere-status"><i></i><span>пространство готово</span></div><h2>Я здесь. Давай поговорим.</h2><p>Задай вопрос, попроси объяснить сложную тему, придумать идею или помочь с проектом. Разговор продолжится в отдельном чате.</p><div class="sphere-actions"><button class="bt" id="sphere-start">Начать разговор</button></div><div class="sphere-prompts" id="sphere-prompts"><button data-q="Помоги разобраться с одной сложной темой">🎓 Объясни сложную тему</button><button data-q="Помоги придумать интересный проект">💡 Придумай проект</button><button data-q="Помоги мне спланировать дела">🗓 Спланируй мои дела</button><button data-q="Расскажи что-нибудь удивительное">✨ Удиви меня</button></div></div></section>
+
 <section class="pg" id="p-chats"><div class="hd"><h1>Чаты</h1></div><div id="cl2" class="list"></div></section>
 <section class="pg" id="p-search"><div class="hd"><h1>Поиск</h1></div><input id="sq" placeholder="Поиск по чатам…"><div id="sl" class="list"></div></section>
 <section class="pg" id="p-account"><div class="hd"><div class="av"><span>👤</span></div><h1>Аккаунт</h1></div>
@@ -135,7 +135,7 @@ body.menu-open .pill::before{width:min(92vw,440px);height:min(58vh,560px);top:ca
 <div id="pp" class="gl"><b>Выбери модель общения</b><div id="pg"></div></div>
 <nav id="nav"><div class="pill gl">
 <button data-p="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Главная</button>
-<button data-p="sphere"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.5" ry="8"/><path d="M4.5 9h15M4.5 15h15"/></svg>Сфера</button>
+
 <button data-p="chats"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Чаты</button>
 <button id="pl" aria-label="Создать чат"><i class="ring"></i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <button data-p="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg>Поиск</button>
@@ -468,7 +468,7 @@ const tools=[{name:'add_reminder',description:'Записать напомина
 {name:'list_reminders',description:'Список записанных напоминаний',inputSchema:{type:'object',properties:{}},execute:()=>R.map(r=>new Date(r.t).toLocaleString('ru')+' '+r.title).join('; ')||'пусто'}];
 setInterval(()=>{const n=Date.now();R.forEach(r=>{if(!r.f&&r.t<=n){r.f=1;save();renderR();toast('⏰ '+r.title);try{if(Notification.permission==='granted')new Notification('Alëna AI',{body:r.title})}catch(e){}}})},15000);
 let tt;function toast(s){const t=$('#ts');t.textContent=s;t.classList.add('sh');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('sh'),5000)}
-const VER='3.0';
+const VER='3.2';
 const PAL=[['#c2338f','#7c4dff'],['#0aa5a5','#3b82f6'],['#e8590c','#f59f00'],['#2f9e44','#12b886'],['#495057','#868e96']];
 const NEWS=[{k:'ВЕРСИЯ',t:'Alëna AI '+VER,d:'Новая нижняя панель, стеклянный фон, чаты с историей и отдельные настройки.'},{k:'ОБНОВЛЕНИЕ',t:'Прошивка',d:'Попроси Алёну добавить вкладку или сменить стиль — она перепишет себя.'},{k:'НОВОЕ',t:'Свой ИИ',d:'Подключи Gemini или Ollama в настройках: без подписок.'},{k:'СОВЕТ',t:'Секретарь',d:'«Запиши: К врачу 10:30 во вторник» — попадёт в календарь.'}];
 let CH=[],UI={th:'auto',ac:0,bl:22},ac=null;
@@ -489,9 +489,8 @@ function rows(el,list){el.textContent='';if(!list.length){const e=document.creat
   d.querySelector('.ic').textContent=em(m);d.querySelector('b').textContent=c.ti;d.querySelector('small').textContent=nm(m)+' · был(а) '+ago(c.t);
   d.onclick=e=>{if(e.target.classList.contains('x')){CH=CH.filter(z=>z!==c);svC();rows(el,list.filter(z=>z!==c));return}openChat(c)};el.append(d)})}
 function go(p){document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));document.querySelectorAll('#nav [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.body.classList.toggle('inchat',p==='chat');closePP();
- if(p==='home')renderHome();if(p==='sphere')renderSphere();if(p==='chats')rows($('#cl2'),CH);if(p==='search')doSearch();if(p==='account')renderAcc();if(p==='settings')renderSet()}
+ if(p==='home')renderHome();if(p==='chats')rows($('#cl2'),CH);if(p==='search')doSearch();if(p==='account')renderAcc();if(p==='settings')renderSet()}
 function renderHome(){$('#hv').textContent='версия '+VER;const b=$('#bo');b.textContent='';NEWS.forEach((n,i)=>{const d=document.createElement('div');d.className='nw';d.style.background='linear-gradient(135deg,'+PAL[i%4][0]+','+PAL[i%4][1]+')';d.style.animationDelay=i*.1+'s';d.innerHTML='<small></small><b></b><p></p>';d.children[0].textContent=n.k;d.children[1].textContent=n.t;d.children[2].textContent=n.d;b.append(d)});rows($('#hr'),CH.slice(-3))}
-function renderSphere(){const root=$('#sphere-prompts');if(!root)return;root.querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=b.dataset.q;newChat(T.find(x=>x.id==='sphere'));send(q)});$('#sphere-start').onclick=()=>newChat(T.find(x=>x.id==='sphere'))}
 function doSearch(){const q=$('#sq').value.trim().toLowerCase();rows($('#sl'),q?CH.filter(c=>c.ti.toLowerCase().includes(q)||c.ms.some(m=>m.content.toLowerCase().includes(q))):CH)}
 function renderAcc(){$('#an').value=localStorage.getItem('alena_name')||'';$('#st1').textContent='Чатов: '+CH.length+' · Напоминаний: '+R.length+' · Версия '+VER;renderR()}
 function renderSet(){$('#sp').value=CF.p;$('#sk').value=CF.key;$('#su').value=CF.url;$('#sm').value=CF.model;$('#bl2').value=UI.bl;
