@@ -91,7 +91,7 @@ body.menu-open .pill::before{width:min(92vw,440px);height:min(58vh,560px);top:ca
 <input id="an" placeholder="Твоё имя"><div class="card gl" id="st1"></div><h2>Напоминания</h2><div class="card gl" id="rp"></div><button class="bt" id="gs">⚙ Настройки</button></section>
 <section class="pg" id="p-settings"><div class="hd"><button class="ib gl" id="sb" style="margin:0">‹</button><h1>Настройки</h1></div>
 <h2>Стиль</h2><div class="seg" id="th"></div><div class="seg" id="sw"></div><div class="card gl">Размытие стекла<input id="bl2" type="range" min="0" max="40"></div>
-<h2>Движок ИИ</h2><select id="sp"><option value="auto" selected>Умный режим (онлайн + офлайн)</option><option value="gemini">Gemini API (бесплатный ключ)</option><option value="openai">OpenAI-совместимый (Ollama, Groq, OpenRouter)</option><option value="offline">Офлайн-мини</option></select>
+<h2>Обновления</h2><div class="card gl"><div id="uvs">Проверяй наличие новых версий Alëna AI.</div><button class="bt" id="uc">↻ Проверить обновления</button></div><h2>Движок ИИ</h2><select id="sp"><option value="auto" selected>Умный режим (онлайн + офлайн)</option><option value="gemini">Gemini API (бесплатный ключ)</option><option value="openai">OpenAI-совместимый (Ollama, Groq, OpenRouter)</option><option value="offline">Офлайн-мини</option></select>
 <input id="sk" type="password" placeholder="API-ключ"><input id="su" placeholder="URL, напр. http://localhost:11434/v1"><input id="sm" placeholder="Модель (gemini-2.5-flash, llama3.1…)">
 <small style="color:var(--mu)">Умный режим: Claude, если доступен; затем подключённая онлайн-модель; если сети или ключа нет — офлайн-функции. Ключ хранится на этом устройстве.</small><div style="margin-top:8px"><button class="bt" id="ss">Сохранить</button><button class="bt g" id="sr">Сбросить прошивку</button></div></section>
 <section class="pg" id="p-chat"><div class="hd"><button class="ib gl" id="bk">‹</button><h1 id="ct"></h1></div><main id="mn"></main>
@@ -197,7 +197,7 @@ const tools=[{name:'add_reminder',description:'Записать напомина
 {name:'list_reminders',description:'Список записанных напоминаний',inputSchema:{type:'object',properties:{}},execute:()=>R.map(r=>new Date(r.t).toLocaleString('ru')+' '+r.title).join('; ')||'пусто'}];
 setInterval(()=>{const n=Date.now();R.forEach(r=>{if(!r.f&&r.t<=n){r.f=1;save();renderR();toast('⏰ '+r.title);try{if(Notification.permission==='granted')new Notification('Alëna AI',{body:r.title})}catch(e){}}})},15000);
 let tt;function toast(s){const t=$('#ts');t.textContent=s;t.classList.add('sh');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('sh'),5000)}
-const VER='2.2';
+const VER='2.3';
 const PAL=[['#c2338f','#7c4dff'],['#0aa5a5','#3b82f6'],['#e8590c','#f59f00'],['#2f9e44','#12b886'],['#495057','#868e96']];
 const NEWS=[{k:'ВЕРСИЯ',t:'Alëna AI '+VER,d:'Новая нижняя панель, стеклянный фон, чаты с историей и отдельные настройки.'},{k:'ОБНОВЛЕНИЕ',t:'Прошивка',d:'Попроси Алёну добавить вкладку или сменить стиль — она перепишет себя.'},{k:'НОВОЕ',t:'Свой ИИ',d:'Подключи Gemini или Ollama в настройках: без подписок.'},{k:'СОВЕТ',t:'Секретарь',d:'«Запиши: К врачу 10:30 во вторник» — попадёт в календарь.'}];
 let CH=[],UI={th:'auto',ac:0,bl:22},ac=null;
@@ -246,7 +246,7 @@ $('#pl').onclick=()=>$('#pp').classList.contains('sh')?closePP():openPP();$('#ov
 $('#cfg').onclick=$('#gs').onclick=()=>go('settings');$('#sb').onclick=()=>go('home');$('#bk').onclick=()=>go('chats');
 $('#sq').oninput=doSearch;$('#an').oninput=e=>{try{localStorage.setItem('alena_name',e.target.value)}catch(x){}};
 $('#bl2').oninput=e=>{UI.bl=+e.target.value;saveUI()};
-$('#ss').onclick=()=>{CF={p:$('#sp').value,key:$('#sk').value.trim(),url:$('#su').value.trim()||CF.url,model:$('#sm').value.trim()};try{localStorage.setItem('alena_cfg',JSON.stringify(CF))}catch(e){}toast('Сохранено')};
+window.onAlenaUpdateStatus=(message)=>toast(message);$('#uc').onclick=()=>{if(window.AlenaUpdates&&AlenaUpdates.check){toast('Проверяю обновления…');AlenaUpdates.check()}else toast('Автообновление работает только в Android-приложении.')};$('#ss').onclick=()=>{CF={p:$('#sp').value,key:$('#sk').value.trim(),url:$('#su').value.trim()||CF.url,model:$('#sm').value.trim()};try{localStorage.setItem('alena_cfg',JSON.stringify(CF))}catch(e){}toast('Сохранено')};
 $('#sr').onclick=()=>{try{localStorage.removeItem('alena_fw')}catch(e){}location.reload()};
 $('#go').onclick=()=>send($('#in').value);
 $('#in').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();send($('#in').value)}});
