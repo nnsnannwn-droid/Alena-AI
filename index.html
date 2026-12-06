@@ -125,7 +125,7 @@ const T=[
 let cur=T.find(x=>x.id==='sphere')||T[0],busy=false,sample=null,dl=null;const H={};
 (async()=>{try{sample=await claude.use('sample')}catch(e){}try{dl=await claude.use('downloads')}catch(e){}})();
 /* ===== Движок: единственная точка, где вызывается ИИ. Здесь можно подключить свою модель. ===== */
-let CF={p:'auto',key:'',url:'http://localhost:11434/v1',model:''};try{Object.assign(CF,JSON.parse(localStorage.getItem('alena_cfg')||'{}'))}catch(e){}
+let CF={p:'core',key:'',url:'http://localhost:11434/v1',model:''};try{Object.assign(CF,JSON.parse(localStorage.getItem('alena_cfg')||'{}'))}catch(e){}
 let FW=[];try{FW=JSON.parse(localStorage.getItem('alena_fw')||'[]')}catch(e){}
 const WD={'воскресенье':0,'понедельник':1,'вторник':2,'сред':3,'четверг':4,'пятниц':5,'суббот':6};
 /* Alëna Core Neural v1 — собственная обучаемая MLP-сеть, работает локально. */
@@ -145,14 +145,14 @@ function alnVector(text){const t=String(text||'').toLowerCase().replace(/ё/g,'�
 let ALN_NET=null;
 function alnIntent(text){
  if(!ALN_NET){
-  let old=null;try{old=JSON.parse(localStorage.getItem('alena_core_net_v1')||'null')}catch(e){}
+  let old=null;try{old=JSON.parse(localStorage.getItem('alena_core_net_v2')||'null')}catch(e){}
   if(old&&old.w&&old.w.length===48*10&&old.v&&old.v.length===10*ALN_LABELS.length)ALN_NET=old;
   else{
    let seed=91027;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
    const I=48,H=10,O=ALN_LABELS.length;
    const m={w:Array.from({length:I*H},()=>((rnd()-.5)*.2)),b:Array(H).fill(0),v:Array.from({length:H*O},()=>((rnd()-.5)*.2)),c:Array(O).fill(0)};
    const data=[];ALN_EXAMPLES.forEach((xs,y)=>xs.forEach(x=>data.push({x:alnVector(x),y})));
-   for(let ep=0;ep<32;ep++)for(const d of data){
+   for(let ep=0;ep<55;ep++){for(let q=data.length-1;q>0;q--){const j=Math.floor(rnd()*(q+1));[data[q],data[j]]=[data[j],data[q]]}for(const d of data){
     const h=Array(H);for(let j=0;j<H;j++){let z=m.b[j];for(let i=0;i<I;i++)z+=d.x[i]*m.w[i*H+j];h[j]=Math.tanh(z)}
     const o=Array(O);for(let k=0;k<O;k++){let z=m.c[k];for(let j=0;j<H;j++)z+=h[j]*m.v[j*O+k];o[k]=z}
     const mx=Math.max(...o),ex=o.map(x=>Math.exp(x-mx)),sum=ex.reduce((a,b)=>a+b,0),d2=ex.map(x=>x/sum);d2[d.y]-=1;
@@ -160,8 +160,8 @@ function alnIntent(text){
     const lr=.1;for(let k=0;k<O;k++){for(let j=0;j<H;j++)m.v[j*O+k]-=lr*h[j]*d2[k];m.c[k]-=lr*d2[k]}
     for(let i=0;i<I;i++)for(let j=0;j<H;j++)m.w[i*H+j]-=lr*d.x[i]*d1[j];
     for(let j=0;j<H;j++)m.b[j]-=lr*d1[j];
-   }
-   ALN_NET=m;try{localStorage.setItem('alena_core_net_v1',JSON.stringify(m))}catch(e){}
+   }}
+   ALN_NET=m;try{localStorage.setItem('alena_core_net_v2',JSON.stringify(m))}catch(e){}
   }
  }
  const I=48,H=10,O=ALN_LABELS.length,x=alnVector(text),h=Array(H);
