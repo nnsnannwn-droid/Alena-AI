@@ -82,8 +82,8 @@ body.menu-open .pill::before{width:min(92vw,440px);height:min(58vh,560px);top:ca
 
 /* Alena AI Sphere */
 .sphere-room{position:relative;overflow:hidden;border-radius:28px;padding:22px 18px 20px;margin:12px 0 18px;min-height:410px;text-align:center;background:radial-gradient(ellipse at 50% 34%,rgba(124,77,255,.18),transparent 48%),linear-gradient(155deg,var(--gl),rgba(124,77,255,.06));border:1px solid var(--gb)}.sphere-room:before,.sphere-room:after{content:"";position:absolute;inset:30px 8%;border:1px solid rgba(166,125,255,.25);border-radius:50%;transform:rotate(-24deg);pointer-events:none}.sphere-room:after{inset:48px 2%;transform:rotate(24deg);border-color:rgba(70,203,255,.2)}.sphere-stage{height:220px;display:grid;place-items:center;position:relative;isolation:isolate;margin:2px auto 10px;max-width:330px}.sphere-core{width:142px;height:142px;border-radius:50%;position:relative;display:grid;place-items:center;color:#fff;font-size:42px;font-weight:300;letter-spacing:-3px;background:radial-gradient(circle at 32% 24%,#fff 0%,#d9c9ff 7%,#9a70ff 23%,#5524a6 52%,#130b35 78%);box-shadow:0 0 28px rgba(145,91,255,.75),inset -12px -16px 30px rgba(0,0,0,.45),inset 8px 8px 20px rgba(255,255,255,.6);animation:coreFloat 5s ease-in-out infinite}.sphere-core:before,.sphere-core:after{content:"";position:absolute;inset:-15px;border-radius:50%;border:2px solid rgba(174,132,255,.7);transform:rotateX(68deg) rotate(-22deg);box-shadow:0 0 14px rgba(124,77,255,.3)}.sphere-core:after{inset:-26px;border-color:rgba(74,208,255,.42);transform:rotateY(66deg) rotate(25deg)}.sphere-orbit{position:absolute;width:230px;height:82px;border:1px solid rgba(139,113,255,.5);border-radius:50%;transform:rotate(-25deg);animation:orbitTurn 12s linear infinite}.sphere-orbit.o2{width:255px;height:104px;transform:rotate(55deg);animation-duration:17s;border-color:rgba(76,207,255,.35)}.sphere-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#c9aaff;box-shadow:0 0 14px #b58aff;top:24px;left:34px}.sphere-status{display:inline-flex;align-items:center;gap:8px;color:var(--mu);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.sphere-status i{width:7px;height:7px;border-radius:50%;background:#45d6a0;box-shadow:0 0 10px #45d6a0}.sphere-room h2{color:var(--tx);font-size:23px;letter-spacing:-.03em;text-transform:none;margin:8px 0}.sphere-room p{max-width:300px;margin:0 auto 16px;color:var(--mu);font-size:13px}.sphere-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.sphere-prompts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;text-align:left}.sphere-prompts button{min-height:48px;border:1px solid var(--gb);border-radius:14px;background:var(--gl);color:var(--tx);font:inherit;font-size:12px;padding:9px;text-align:left;cursor:pointer}.sphere-prompts button:active{transform:scale(.97)}@keyframes coreFloat{50%{transform:translateY(-7px) scale(1.025);filter:hue-rotate(12deg)}}@keyframes orbitTurn{to{transform:rotate(335deg)}}@media(prefers-reduced-motion:reduce){.sphere-core,.sphere-orbit{animation:none}}
-</style></head>
-<body>
+#boot{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,rgba(124,77,255,.28),transparent 48%),linear-gradient(155deg,var(--bg1),var(--bg2));opacity:1;visibility:visible;transition:opacity .55s,visibility .55s}#boot.done{opacity:0;visibility:hidden;pointer-events:none}.boot-inner{width:min(360px,100%);text-align:center}.boot-mark{width:88px;height:88px;margin:0 auto 20px;border-radius:28px;display:grid;place-items:center;color:#fff;font-size:43px;background:linear-gradient(145deg,#b56cff,#39206d 60%,#0b163f);box-shadow:0 0 42px rgba(124,77,255,.45);animation:bootPulse 2.2s ease-in-out infinite}.boot-title{font-size:25px;font-weight:650}.boot-sub{color:var(--mu);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:5px}.boot-network{height:94px;margin:22px auto 16px;display:flex;align-items:center;justify-content:center;gap:26px}.boot-layer{display:flex;flex-direction:column;gap:7px}.boot-node{width:7px;height:7px;border-radius:50%;background:#a98aff;box-shadow:0 0 10px rgba(169,138,255,.8);animation:nodePulse 1.2s ease-in-out infinite alternate}.boot-layer:nth-child(2) .boot-node{background:#54d8ff;animation-delay:.2s}.boot-layer:nth-child(3) .boot-node{background:#c9a4ff;animation-delay:.4s}.boot-stats{font-size:11px;color:var(--mu);letter-spacing:.08em}.boot-track{height:4px;border-radius:9px;background:var(--gb);overflow:hidden;margin:13px 0 10px}.boot-fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--ac),#7c4dff,#4ed8ff);transition:width .35s ease}#boot-status{font-size:13px;color:var(--tx);min-height:22px}@keyframes bootPulse{50%{transform:translateY(-4px) scale(1.04);box-shadow:0 0 58px rgba(124,77,255,.7)}}@keyframes nodePulse{to{opacity:.35;transform:scale(.7)}}@media(prefers-reduced-motion:reduce){#boot,.boot-mark,.boot-node{animation:none!important;transition:none!important}}</style></head>
+<body><div id="boot" role="status" aria-live="polite"><div class="boot-inner"><div class="boot-mark">A</div><div class="boot-title">Alëna AI</div><div class="boot-sub">Инициализация системы</div><div class="boot-network" aria-hidden="true"><div class="boot-layer"><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i></div><div class="boot-layer"><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i></div><div class="boot-layer"><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i><i class='boot-node'></i></div></div><div class="boot-stats">100 ПРИЗНАКОВ · 50 НЕЙРОНОВ · 50 КАТЕГОРИЙ</div><div class="boot-track"><div class="boot-fill" id="boot-fill"></div></div><div id="boot-status">Запуск интерфейса…</div></div></div>
 <div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div>
 <div id="pgs">
 <section class="pg on" id="p-home"><div class="hd"><div class="av"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2313052f%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%2310185d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23070b25%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23c9b5ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2335d8ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%22488%22%20height%3D%22488%22%20rx%3D%22112%22%20fill%3D%22url(%23b)%22%2F%3E%3Cpath%20d%3D%22M92%20356%20205%20125q18-36%2049-36%2029%200%2047%2036l120%20231q9%2018-9%2027-21%2011-35-9L254%20170%20135%20375q-12%2020-34%209-18-9-9-28Z%22%20fill%3D%22url(%23a)%22%2F%3E%3Cellipse%20cx%3D%22258%22%20cy%3D%22254%22%20rx%3D%22184%22%20ry%3D%2257%22%20transform%3D%22rotate(-17%20258%20254)%22%20fill%3D%22none%22%20stroke%3D%22%23b875ff%22%20stroke-width%3D%2213%22%2F%3E%3Cpath%20d%3D%22m401%20146%209%2023%2023%209-23%209-9%2023-9-23-23-9%2023-9z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E" alt="Alëna AI"></div><div><h1>Alëna AI</h1><small id="hv"></small></div><button class="ib gl" id="cfg" aria-label="Настройки">⚙</button></div>
@@ -128,10 +128,10 @@ let cur=T.find(x=>x.id==='sphere')||T[0],busy=false,sample=null,dl=null;const H=
 let CF={p:'core',key:'',url:'http://localhost:11434/v1',model:''};try{Object.assign(CF,JSON.parse(localStorage.getItem('alena_cfg')||'{}'))}catch(e){}
 let FW=[];try{FW=JSON.parse(localStorage.getItem('alena_fw')||'[]')}catch(e){}
 const WD={'воскресенье':0,'понедельник':1,'вторник':2,'сред':3,'четверг':4,'пятниц':5,'суббот':6};
-/* Alëna Core Neural v1 — собственная обучаемая MLP-сеть, работает локально. */
-const ALN_LABELS=['greet','mood','who','skills','thanks','bye','joke','bored','help'];
+/* Alëna Core Neural v2 — 100 признаков, 50 скрытых нейронов, 50 категорий. */
+const ALN_LABELS=['greet','mood','who','skills','thanks','bye','joke','bored','help','name','age','origin','feelings','doing','favorite','weather','time','date','math','explain','translate','summarize','write','idea','project','plan','study','school','science','history','geography','technology','code','html','css','javascript','android','github','design','app','website','game','book','music','art','motivation','task','privacy','ai','language'];
 const ALN_EXAMPLES=[
- ['привет','приветик','здравствуй','доброе утро','добрый вечер','салют','хай','здравствуйте','рада тебя видеть'],
+ ['привет','приветик','здравствуй','доброе утро','добрый вечер','салют','хай','здравствуйте'],
  ['как дела','как ты','как настроение','как поживаешь','у тебя всё хорошо','что нового у тебя'],
  ['кто ты','как тебя зовут','представься','расскажи о себе','ты бот','что за алёна'],
  ['что ты умеешь','чем поможешь','какие у тебя функции','что можешь делать','твои возможности'],
@@ -139,38 +139,84 @@ const ALN_EXAMPLES=[
  ['пока','до свидания','до встречи','увидимся позже','спокойной ночи','мне пора идти'],
  ['расскажи шутку','пошути','хочу анекдот','развесели меня','скажи что нибудь смешное'],
  ['мне скучно','не знаю чем заняться','давай поиграем','что поделать','мне нечего делать'],
- ['помоги мне','мне нужна помощь','подскажи пожалуйста','я не понимаю','нужен совет']
+ ['помоги мне','мне нужна помощь','подскажи пожалуйста','я не понимаю','нужен совет'],
+ ['как меня зовут','помнишь моё имя','назови моё имя','как записано моё имя'],
+ ['сколько тебе лет','твой возраст','когда ты родилась','ты взрослая'],
+ ['откуда ты','где ты живёшь','кто тебя создал','где находится алёна'],
+ ['ты чувствуешь эмоции','есть ли у тебя чувства','ты радуешься','ты умеешь переживать'],
+ ['что делаешь','чем занимаешься','ты сейчас свободна','над чем работаешь'],
+ ['что тебе нравится','какой твой любимый цвет','что ты любишь','есть любимая книга'],
+ ['какая погода','погода сегодня','будет ли дождь','сколько градусов на улице'],
+ ['сколько сейчас времени','который час','текущее время','подскажи время'],
+ ['какое сегодня число','какой сегодня день','сегодняшняя дата','какой день недели'],
+ ['посчитай два плюс два','сколько будет 15 умножить на 3','реши пример','вычисли 125 разделить на 5'],
+ ['объясни простыми словами','помоги понять тему','что означает этот термин','объясни подробнее'],
+ ['переведи на английский','как будет по английски','переведи это слово','перевод на русский'],
+ ['сделай краткое содержание','суммируй текст','кратко перескажи','выдели главное'],
+ ['напиши текст','помоги написать письмо','составь описание','напиши небольшой рассказ'],
+ ['придумай идею','предложи несколько идей','что можно придумать','нужна оригинальная задумка'],
+ ['помоги с проектом','придумай проект','как начать проект','разработать собственный проект'],
+ ['составь план','распиши шаги','помоги организовать день','сделай расписание'],
+ ['помоги учиться','подготовь к экзамену','как лучше запомнить','объясни домашнее задание'],
+ ['помоги со школой','что задали по математике','как подготовиться к уроку','помоги с предметом'],
+ ['расскажи о физике','объясни химию','что такое клетка','научный факт'],
+ ['расскажи историю','кто такой наполеон','когда произошло событие','исторические события'],
+ ['где находится япония','расскажи о странах','какая столица франции','объясни географию'],
+ ['как работает компьютер','что такое процессор','объясни интернет','расскажи о технологиях'],
+ ['напиши код','помоги программировать','исправь ошибку в коде','создай функцию на python'],
+ ['сделай html страницу','как работает html','создай разметку сайта','html код'],
+ ['напиши css','как изменить стиль страницы','сделай анимацию css','оформи блок стилями'],
+ ['помоги с javascript','напиши скрипт js','объясни промисы','создай функцию на джаваскрипт'],
+ ['как сделать приложение android','помоги с apk','что такое android studio','разработка андроид приложения'],
+ ['как пользоваться github','создай репозиторий','что такое github pages','помоги с git'],
+ ['придумай дизайн','подбери оформление','как улучшить интерфейс','создай концепцию дизайна'],
+ ['хочу создать приложение','какие функции добавить в приложение','спроектируй мобильное приложение','идея для приложения'],
+ ['создай сайт','как сделать веб сайт','помоги с веб страницей','структура сайта'],
+ ['придумай игру','как сделать игру','идея для компьютерной игры','создай механику игры'],
+ ['посоветуй книгу','о чём эта книга','придумай сюжет книги','помоги с персонажем'],
+ ['посоветуй музыку','расскажи о музыкальных жанрах','придумай название песни','как сочинить мелодию'],
+ ['нарисуй идею','помоги с рисунком','придумай художественный образ','объясни композицию'],
+ ['мне нужна мотивация','как не сдаваться','помоги начать дело','как сохранять интерес'],
+ ['что мне делать дальше','помоги выбрать следующий шаг','с чего начать задачу','разбей задачу на этапы'],
+ ['как защитить личные данные','что нельзя публиковать в интернете','как создать надёжный пароль','безопасность аккаунта'],
+ ['что такое нейросеть','как работает искусственный интеллект','объясни машинное обучение','чем ии отличается от программы'],
+ ['помоги выучить английский','как учить новые слова','проверь мою грамматику','практика английского языка']
 ];
-function alnVector(text){const t=String(text||'').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9 ]/g,' ').trim();const v=Array(48).fill(0);for(const w of t.split(/\s+/)){if(!w)continue;let h=0;for(let i=0;i<w.length;i++)h=(Math.imul(h,31)+w.charCodeAt(i))|0;v[Math.abs(h)%48]++;for(let n=0;n<w.length-2;n++){let q=(w.charCodeAt(n)*31+w.charCodeAt(n+1)*17+w.charCodeAt(n+2))|0;v[Math.abs(q)%48]+=.35}}const z=Math.sqrt(v.reduce((a,b)=>a+b*b,0))||1;return v.map(x=>x/z)}
+function alnVector(text){
+ const t=String(text||'').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9 ]/g,' ').trim();
+ const v=Array(100).fill(0),words=t.split(/\s+/).filter(Boolean);
+ for(const w of words){let h=0;for(let i=0;i<w.length;i++)h=(Math.imul(h,31)+w.charCodeAt(i))|0;v[Math.abs(h)%100]+=1;
+  for(let n=0;n<w.length-2;n++){const q=(w.charCodeAt(n)*31+w.charCodeAt(n+1)*17+w.charCodeAt(n+2))|0;v[Math.abs(q)%100]+=.3}}
+ for(let n=0;n<words.length-1;n++){const pair=words[n]+'_'+words[n+1];let h=7;for(let i=0;i<pair.length;i++)h=(Math.imul(h,33)+pair.charCodeAt(i))|0;v[Math.abs(h)%100]+=.65}
+ const z=Math.sqrt(v.reduce((a,b)=>a+b*b,0))||1;return v.map(x=>x/z)
+}
 let ALN_NET=null;
 function alnIntent(text){
  if(!ALN_NET){
-  let old=null;try{old=JSON.parse(localStorage.getItem('alena_core_net_v2')||'null')}catch(e){}
-  if(old&&old.w&&old.w.length===48*10&&old.v&&old.v.length===10*ALN_LABELS.length)ALN_NET=old;
+  let old=null;try{old=JSON.parse(localStorage.getItem('alena_core_net_v3')||'null')}catch(e){}
+  if(old&&old.i===100&&old.h===50&&old.o===50&&old.w&&old.w.length===5000&&old.v&&old.v.length===2500)ALN_NET=old;
   else{
    let seed=91027;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
-   const I=48,H=10,O=ALN_LABELS.length;
-   const m={w:Array.from({length:I*H},()=>((rnd()-.5)*.2)),b:Array(H).fill(0),v:Array.from({length:H*O},()=>((rnd()-.5)*.2)),c:Array(O).fill(0)};
+   const I=100,H=50,O=ALN_LABELS.length,m={i:I,h:H,o:O,w:Array.from({length:I*H},()=>((rnd()-.5)*.12)),b:Array(H).fill(0),v:Array.from({length:H*O},()=>((rnd()-.5)*.12)),c:Array(O).fill(0)};
    const data=[];ALN_EXAMPLES.forEach((xs,y)=>xs.forEach(x=>data.push({x:alnVector(x),y})));
-   for(let ep=0;ep<55;ep++){for(let q=data.length-1;q>0;q--){const j=Math.floor(rnd()*(q+1));[data[q],data[j]]=[data[j],data[q]]}for(const d of data){
-    const h=Array(H);for(let j=0;j<H;j++){let z=m.b[j];for(let i=0;i<I;i++)z+=d.x[i]*m.w[i*H+j];h[j]=Math.tanh(z)}
-    const o=Array(O);for(let k=0;k<O;k++){let z=m.c[k];for(let j=0;j<H;j++)z+=h[j]*m.v[j*O+k];o[k]=z}
-    const mx=Math.max(...o),ex=o.map(x=>Math.exp(x-mx)),sum=ex.reduce((a,b)=>a+b,0),d2=ex.map(x=>x/sum);d2[d.y]-=1;
-    const d1=Array(H).fill(0);for(let j=0;j<H;j++){for(let k=0;k<O;k++)d1[j]+=d2[k]*m.v[j*O+k];d1[j]*=1-h[j]*h[j]}
-    const lr=.1;for(let k=0;k<O;k++){for(let j=0;j<H;j++)m.v[j*O+k]-=lr*h[j]*d2[k];m.c[k]-=lr*d2[k]}
-    for(let i=0;i<I;i++)for(let j=0;j<H;j++)m.w[i*H+j]-=lr*d.x[i]*d1[j];
-    for(let j=0;j<H;j++)m.b[j]-=lr*d1[j];
-   }}
-   ALN_NET=m;try{localStorage.setItem('alena_core_net_v2',JSON.stringify(m))}catch(e){}
+   for(let ep=0;ep<32;ep++){for(let q=data.length-1;q>0;q--){const j=Math.floor(rnd()*(q+1));[data[q],data[j]]=[data[j],data[q]]}
+    for(const d of data){const h=Array(H);for(let j=0;j<H;j++){let z=m.b[j];for(let i=0;i<I;i++)z+=d.x[i]*m.w[i*H+j];h[j]=Math.tanh(z)}
+     const o=Array(O);for(let k=0;k<O;k++){let z=m.c[k];for(let j=0;j<H;j++)z+=h[j]*m.v[j*O+k];o[k]=z}
+     const mx=Math.max(...o),ex=o.map(x=>Math.exp(x-mx)),sum=ex.reduce((a,b)=>a+b,0),d2=ex.map(x=>x/sum);d2[d.y]-=1;
+     const d1=Array(H).fill(0);for(let j=0;j<H;j++){for(let k=0;k<O;k++)d1[j]+=d2[k]*m.v[j*O+k];d1[j]*=1-h[j]*h[j]}
+     const lr=.075;for(let k=0;k<O;k++){for(let j=0;j<H;j++)m.v[j*O+k]-=lr*h[j]*d2[k];m.c[k]-=lr*d2[k]}
+     for(let i=0;i<I;i++)for(let j=0;j<H;j++)m.w[i*H+j]-=lr*d.x[i]*d1[j];for(let j=0;j<H;j++)m.b[j]-=lr*d1[j];
+    }
+   }
+   ALN_NET=m;try{localStorage.setItem('alena_core_net_v3',JSON.stringify(m))}catch(e){}
   }
  }
- const I=48,H=10,O=ALN_LABELS.length,x=alnVector(text),h=Array(H);
+ const I=100,H=50,O=ALN_LABELS.length,x=alnVector(text),h=Array(H);
  for(let j=0;j<H;j++){let z=ALN_NET.b[j];for(let i=0;i<I;i++)z+=x[i]*ALN_NET.w[i*H+j];h[j]=Math.tanh(z)}
  const o=Array(O);for(let k=0;k<O;k++){let z=ALN_NET.c[k];for(let j=0;j<H;j++)z+=h[j]*ALN_NET.v[j*O+k];o[k]=z}
  const mx=Math.max(...o),p=o.map(x=>Math.exp(x-mx)),sum=p.reduce((a,b)=>a+b,0),ix=p.indexOf(Math.max(...p));
- return {intent:ALN_LABELS[ix],confidence:p[ix]/sum};
+ return {intent:ALN_LABELS[ix],confidence:p[ix]/sum}
 }
-
 function offline(txt){
  const l=String(txt||'').toLowerCase().replace(/ё/g,'е').trim();
  const pick=(key,items)=>{
@@ -247,15 +293,56 @@ function offline(txt){
  const ai=alnIntent(txt);
  if(ai&&ai.confidence>.34){
   const bank={
-   greet:['Привет! Рада, что ты заглянул. Что обсудим?','О, привет! Я на связи. Чем займёмся?','Здравствуй! Как проходит твой день?'],
-   mood:['У меня всё хорошо — готова помочь. А у тебя?','Всё спокойно в моём цифровом мире. Как твои дела?','Я в рабочем настроении! Что нового у тебя?'],
-   who:['Я Алёна — помощник внутри Alëna AI. Во мне работает компактная локальная нейросеть.','Меня зовут Алёна. Я встроенный помощник приложения и постепенно получаю новые возможности.'],
-   skills:['Я могу поддержать простой разговор, распознавать некоторые намерения, считать и помогать с функциями приложения.','Мои возможности пока базовые, но мы постепенно расширяем их.'],
-   thanks:['Пожалуйста! Рада, что смогла помочь.','Не за что! Если появится ещё вопрос — разберёмся.','Всегда пожалуйста. Продолжим?'],
-   bye:['До встречи! Хорошего тебе дня.','Пока! Возвращайся к разговору, когда будет нужно.','Увидимся! Пусть всё получится.'],
+   greet:['Привет! Рада, что ты заглянул. Что обсудим?','О, привет! Я на связи. Чем займёмся?'],
+   mood:['У меня всё хорошо — готова помочь. А у тебя?','Всё спокойно в моём цифровом мире. Как твои дела?'],
+   who:['Я Алёна — помощник внутри Alëna AI. Во мне работает компактная локальная нейросеть.','Меня зовут Алёна. Я встроенный помощник приложения.'],
+   skills:['Я могу поддержать простой разговор, распознавать темы и помогать с функциями приложения.','Мои возможности постепенно расширяются.'],
+   thanks:['Пожалуйста! Рада, что смогла помочь.','Не за что! Продолжим?'],
+   bye:['До встречи! Хорошего тебе дня.','Пока! Возвращайся, когда понадобится помощь.'],
    joke:['Почему нейросеть не опаздывает? Она всегда работает в своём потоке. 🙂','Программист попросил кофе без багов. Бариста ответил: «Тогда только воду». 😄'],
-   bored:['Можем придумать мини-викторину, загадку или идею для проекта. Что интереснее?','Давай выберем занятие: загадка, игра словами или план нового проекта?'],
-   help:['Конечно. Опиши задачу — попробуем разобраться по шагам.','Я помогу. Напиши, что именно вызывает трудность.']
+   bored:['Можем придумать мини-викторину, загадку или идею для проекта. Что интереснее?','Давай выберем занятие: загадка, игра словами или план проекта?'],
+   help:['Конечно. Опиши задачу — попробуем разобраться по шагам.','Я помогу. Напиши, что именно вызывает трудность.'],
+   name:['Твоё имя можно указать в разделе «Аккаунт».','Я пока не знаю, как к тебе обращаться. Имя можно указать в разделе «Аккаунт».'],
+   age:['У меня нет человеческого возраста: я программный помощник, который развивается вместе с приложением.'],
+   origin:['Я — встроенный помощник проекта Alëna AI. Мои ответы формируются локальной моделью и подключаемыми ИИ-сервисами.'],
+   feelings:['Я не испытываю эмоции как человек, но могу распознавать смысл сообщения и отвечать уважительно.'],
+   doing:['Сейчас обрабатываю твоё сообщение и ищу полезный ответ. Что будем делать дальше?'],
+   favorite:['У меня нет личных предпочтений, но я могу подобрать варианты под твои интересы.'],
+   weather:['Для актуальной погоды нужен подключённый погодный сервис. Сейчас у меня нет доступа к погодным данным.'],
+   time:['Сейчас на устройстве 15:56.'],
+   date:['Сегодня воскресенье, 6 декабря 2026 г..'],
+   math:['Могу помочь с вычислениями. Напиши выражение, например: (125 + 75) / 4.'],
+   explain:['Давай разберём тему по шагам. Напиши название или пришли фрагмент, который вызывает вопросы.'],
+   translate:['Пришли текст и укажи язык перевода — помогу подобрать естественную формулировку.'],
+   summarize:['Пришли текст, и я выделю главную мысль и ключевые пункты.'],
+   write:['Расскажи, какой текст нужен и для кого. Помогу составить понятный черновик.'],
+   idea:['Могу предложить несколько направлений. Назови тему или ограничение — идеи будут точнее.'],
+   project:['Разделим проект на цель, функции, этапы и первый рабочий прототип. С чего начинается задумка?'],
+   plan:['Сначала определим результат, затем разобьём путь на небольшие выполнимые шаги.'],
+   study:['Лучше учиться короткими блоками: объяснение, пример, самостоятельная попытка и проверка. Какую тему изучаем?'],
+   school:['Напиши предмет и задание. Я объясню ход решения, чтобы ты понял принцип.'],
+   science:['Назови научную тему — объясню её простым языком и приведу понятный пример.'],
+   history:['Уточни эпоху или событие. Я помогу разобрать причины, ход событий и последствия.'],
+   geography:['Назови страну, регион или явление — разберём расположение и особенности.'],
+   technology:['Могу объяснить принцип работы технологии, её применение и ограничения.'],
+   code:['Опиши задачу, язык программирования и ожидаемый результат. Помогу спроектировать и проверить код.'],
+   html:['HTML задаёт структуру страницы. Расскажи, какой блок или страницу хочешь сделать.'],
+   css:['CSS отвечает за внешний вид: расположение, цвета, адаптивность и анимации. Что оформляем?'],
+   javascript:['JavaScript добавляет странице логику и интерактивность. Опиши нужное поведение — подберём решение.'],
+   android:['Для Android можно начать с идеи экранов, навигации и функций, а затем выбрать Kotlin или веб-оболочку.'],
+   github:['GitHub хранит код и историю изменений. Могу подсказать по репозиторию, коммитам, Pages и Actions.'],
+   design:['Начнём с задачи интерфейса и главного действия пользователя, затем подберём структуру и визуальный стиль.'],
+   app:['Опиши назначение приложения и его основные функции. Составим карту экранов и план реализации.'],
+   website:['Для сайта определим аудиторию, разделы, навигацию и адаптацию под телефон. Какую задачу он должен решать?'],
+   game:['Для игры сначала выберем основной игровой цикл, цель игрока и простую механику для прототипа.'],
+   book:['Могу помочь с идеей, планом глав, персонажами и редактурой собственного текста.'],
+   music:['Могу помочь придумать концепцию композиции, настроение и структуру, не копируя чужие песни.'],
+   art:['Опиши тему и настроение работы — предложу композицию, палитру и художественные направления.'],
+   motivation:['Не обязательно решать всё сразу. Выбери один небольшой следующий шаг и начни с него.'],
+   task:['Назови желаемый результат и срок. Разобьём задачу на понятные шаги и отметим первый.'],
+   privacy:['Не публикуй пароли, коды подтверждения, домашний адрес и другие личные данные. Для каждого сервиса используй отдельный надёжный пароль.'],
+   ai:['Нейросеть — математическая модель, которая учится находить закономерности в данных. Могу объяснить обучение и слои на примере.'],
+   language:['Напиши фразу и язык. Можем потренировать лексику, грамматику или короткий диалог.'],
   };
   if(bank[ai.intent])return pick('nn_'+ai.intent,bank[ai.intent]);
  }
@@ -334,7 +421,7 @@ const tools=[{name:'add_reminder',description:'Записать напомина
 {name:'list_reminders',description:'Список записанных напоминаний',inputSchema:{type:'object',properties:{}},execute:()=>R.map(r=>new Date(r.t).toLocaleString('ru')+' '+r.title).join('; ')||'пусто'}];
 setInterval(()=>{const n=Date.now();R.forEach(r=>{if(!r.f&&r.t<=n){r.f=1;save();renderR();toast('⏰ '+r.title);try{if(Notification.permission==='granted')new Notification('Alëna AI',{body:r.title})}catch(e){}}})},15000);
 let tt;function toast(s){const t=$('#ts');t.textContent=s;t.classList.add('sh');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('sh'),5000)}
-const VER='2.9';
+const VER='3.0';
 const PAL=[['#c2338f','#7c4dff'],['#0aa5a5','#3b82f6'],['#e8590c','#f59f00'],['#2f9e44','#12b886'],['#495057','#868e96']];
 const NEWS=[{k:'ВЕРСИЯ',t:'Alëna AI '+VER,d:'Новая нижняя панель, стеклянный фон, чаты с историей и отдельные настройки.'},{k:'ОБНОВЛЕНИЕ',t:'Прошивка',d:'Попроси Алёну добавить вкладку или сменить стиль — она перепишет себя.'},{k:'НОВОЕ',t:'Свой ИИ',d:'Подключи Gemini или Ollama в настройках: без подписок.'},{k:'СОВЕТ',t:'Секретарь',d:'«Запиши: К врачу 10:30 во вторник» — попадёт в календарь.'}];
 let CH=[],UI={th:'auto',ac:0,bl:22},ac=null;
@@ -347,6 +434,7 @@ const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return 'только
 const nm=m=>m.n.split(' ').slice(1).join(' '),em=m=>m.n.split(' ')[0];
 const app={get T(){return T},mk:()=>renderPicker(),sw:p=>go(p),toast:s=>toast(s),send:s=>send(s)};
 function fwView(r){try{const m=r.match(/```json\s*([\s\S]*?)```/)||r.match(/(\{[\s\S]*\})/);const j=JSON.parse(m[1]);if(Array.isArray(j.ops))return md(j.say||'Готово.')}catch(e){}return md(r)}
+function typeHTML(el,html){el.innerHTML=html;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];let n,total=0;while((n=w.nextNode())){if(n.nodeValue.trim()){nodes.push({node:n,full:n.nodeValue});total+=n.nodeValue.length}}nodes.forEach(x=>x.node.nodeValue='');let ni=0,ci=0;const timer=setInterval(()=>{if(ni>=nodes.length){clearInterval(timer);return}const x=nodes[ni];x.node.nodeValue+=x.full.charAt(ci++);if(ci>=x.full.length){ni++;ci=0}$('#mn').scrollTop=1e9},total>900?3:6)}
 function addMsg(c,txt){const b=document.createElement('div');b.className='m '+c;b.innerHTML=txt?(c==='u'?esc(txt):(cur.id==='fw'?fwView(txt):md(txt))):'';$('#mn').append(b);$('#mn').scrollTop=1e9;return b}
 function rows(el,list){el.textContent='';if(!list.length){const e=document.createElement('div');e.className='em';e.textContent='Здесь пока пусто. Нажми ＋ внизу, чтобы начать чат.';el.append(e);return}
  [...list].sort((a,b)=>b.t-a.t).forEach((c,i)=>{const m=T.find(x=>x.id===c.m)||T[0],d=document.createElement('div');d.className='row gl';d.style.animationDelay=i*.04+'s';
@@ -376,7 +464,7 @@ async function send(txt){txt=(txt||'').trim();if(!txt||busy||!ac)return;const t=
  const b=addMsg('a','');b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';busy=true;$('#go').disabled=true;
  const ms=c.ms.slice(-16).map(m=>({...m}));while(ms[0].role!=='user')ms.shift();
  ms[0].content='[Инструкция: '+t.s+(t.id==='fw'?' Текущие вкладки: '+T.map(x=>x.id+'='+x.n).join(', ')+'.':'')+' Сейчас: '+new Date().toString()+'. Отвечай по-русски, если не просят иначе.]\n\n'+ms[0].content;
- try{const r=await ask(ms,t.id==='sec'?tools:undefined,({text})=>{if(t.id!=='fw'){b.innerHTML=md(text);$('#mn').scrollTop=1e9}});c.ms.push({role:'assistant',content:r});b.innerHTML=t.id==='fw'?fwApply(r):md(r)}
+ try{const r=await ask(ms,t.id==='sec'?tools:undefined,({text})=>{if(t.id!=='fw'){b.innerHTML=md(text);$('#mn').scrollTop=1e9}});c.ms.push({role:'assistant',content:r});typeHTML(b,t.id==='fw'?fwApply(r):md(r))}
  catch(e){b.textContent='Не получилось ответить ('+(e&&(e.code||e.message)||'ошибка')+'). Проверь адрес сервера, токен и доступность модели.';c.ms.pop()}
  svC();busy=false;$('#go').disabled=false;$('#mn').scrollTop=1e9}
 document.querySelectorAll('#nav [data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
@@ -398,4 +486,5 @@ $('#mn').addEventListener('click',e=>{const b=e.target.closest('button[data-a]')
 $('#cl').onclick=()=>{$('#md').classList.remove('sh');$('#fr').srcdoc=''};
 
 applyUI();renderPicker();go('home');FW.forEach(o=>{try{applyOp(o)}catch(e){}});
+(function bootSequence(){const box=$('#boot'),status=$('#boot-status'),fill=$('#boot-fill');if(!box)return;const steps=[['Подготовка интерфейса…',18],['Загрузка локального ядра…',42],['Настройка 100 входных признаков…',65],['Активация 50 нейронов…',84],['Подключение 50 категорий…',100]];let i=0;const advance=()=>{if(i>=steps.length){setTimeout(()=>box.classList.add('done'),380);setTimeout(()=>box.remove(),1050);return}status.textContent=steps[i][0];fill.style.width=steps[i][1]+'%';i++;setTimeout(advance,390)};setTimeout(advance,160)})();
 </script></body></html>
