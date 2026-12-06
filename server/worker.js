@@ -32,15 +32,15 @@ export default {
       try {
         const response = await fetch("https://api.tavily.com/search", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + env.TAVILY_API_KEY },
           body: JSON.stringify({
-            api_key: env.TAVILY_API_KEY,
             query,
-            search_depth: "advanced",
+            search_depth: "basic",
             topic: "general",
             max_results: 6,
             include_answer: false,
-            include_raw_content: false
+            include_raw_content: false,
+            safe_search: true
           })
         });
         const data = await response.json();
