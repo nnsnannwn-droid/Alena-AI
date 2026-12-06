@@ -83,7 +83,7 @@ body.menu-open .pill::before{width:min(92vw,440px);height:min(58vh,560px);top:ca
 <body>
 <div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div>
 <div id="pgs">
-<section class="pg on" id="p-home"><div class="hd"><div class="av"><img src="app-icon.png" alt="Alëna AI"></div><div><h1>Alëna AI</h1><small id="hv"></small></div><button class="ib gl" id="cfg" aria-label="Настройки">⚙</button></div>
+<section class="pg on" id="p-home"><div class="hd"><div class="av"><img src="app-icon.svg" alt="Alëna AI"></div><div><h1>Alëna AI</h1><small id="hv"></small></div><button class="ib gl" id="cfg" aria-label="Настройки">⚙</button></div>
 <h2>Бустер</h2><div id="bo"></div><h2>Недавние чаты</h2><div id="hr" class="list"></div></section>
 <section class="pg" id="p-chats"><div class="hd"><h1>Чаты</h1></div><div id="cl2" class="list"></div></section>
 <section class="pg" id="p-search"><div class="hd"><h1>Поиск</h1></div><input id="sq" placeholder="Поиск по чатам…"><div id="sl" class="list"></div></section>
@@ -197,7 +197,7 @@ const tools=[{name:'add_reminder',description:'Записать напомина
 {name:'list_reminders',description:'Список записанных напоминаний',inputSchema:{type:'object',properties:{}},execute:()=>R.map(r=>new Date(r.t).toLocaleString('ru')+' '+r.title).join('; ')||'пусто'}];
 setInterval(()=>{const n=Date.now();R.forEach(r=>{if(!r.f&&r.t<=n){r.f=1;save();renderR();toast('⏰ '+r.title);try{if(Notification.permission==='granted')new Notification('Alëna AI',{body:r.title})}catch(e){}}})},15000);
 let tt;function toast(s){const t=$('#ts');t.textContent=s;t.classList.add('sh');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('sh'),5000)}
-const VER='2.3';
+const VER='2.5';
 const PAL=[['#c2338f','#7c4dff'],['#0aa5a5','#3b82f6'],['#e8590c','#f59f00'],['#2f9e44','#12b886'],['#495057','#868e96']];
 const NEWS=[{k:'ВЕРСИЯ',t:'Alëna AI '+VER,d:'Новая нижняя панель, стеклянный фон, чаты с историей и отдельные настройки.'},{k:'ОБНОВЛЕНИЕ',t:'Прошивка',d:'Попроси Алёну добавить вкладку или сменить стиль — она перепишет себя.'},{k:'НОВОЕ',t:'Свой ИИ',d:'Подключи Gemini или Ollama в настройках: без подписок.'},{k:'СОВЕТ',t:'Секретарь',d:'«Запиши: К врачу 10:30 во вторник» — попадёт в календарь.'}];
 let CH=[],UI={th:'auto',ac:0,bl:22},ac=null;
