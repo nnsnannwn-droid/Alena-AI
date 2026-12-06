@@ -59,7 +59,7 @@ class MainActivity : Activity() {
                     connection.readTimeout = 15000
                     val release = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
                     connection.disconnect()
-                    val version = release.optString("tag_name").removePrefix("v")
+                    val version = release.optString("tag_name").removePrefix("Обновления-v").removePrefix("v")
                     val current = packageManager.getPackageInfo(packageName, 0).versionName ?: "0"
                     if (compareVersions(version, current) <= 0) {
                         report("У тебя уже последняя версия Alëna AI ($current).")
