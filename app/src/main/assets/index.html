@@ -95,9 +95,9 @@ body.menu-open .pill::before{width:min(92vw,440px);height:min(58vh,560px);top:ca
 <input id="an" placeholder="Твоё имя"><div class="card gl" id="st1"></div><h2>Напоминания</h2><div class="card gl" id="rp"></div><button class="bt" id="gs">⚙ Настройки</button></section>
 <section class="pg" id="p-settings"><div class="hd"><button class="ib gl" id="sb" style="margin:0">‹</button><h1>Настройки</h1></div>
 <h2>Стиль</h2><div class="seg" id="th"></div><div class="seg" id="sw"></div><div class="card gl">Размытие стекла<input id="bl2" type="range" min="0" max="40"></div>
-<h2>Обновления</h2><div class="card gl"><div id="uvs">Проверяй наличие новых версий Alëna AI.</div><button class="bt" id="uc">↻ Проверить обновления</button></div><h2>Движок ИИ</h2><select id="sp"><option value="auto" selected>Умный режим (онлайн + офлайн)</option><option value="gemini">Gemini API (бесплатный ключ)</option><option value="openai">OpenAI-совместимый (Ollama, Groq, OpenRouter)</option><option value="offline">Офлайн-мини</option></select>
-<input id="sk" type="password" placeholder="API-ключ"><input id="su" placeholder="URL, напр. http://localhost:11434/v1"><input id="sm" placeholder="Модель (gemini-2.5-flash, llama3.1…)">
-<small style="color:var(--mu)">Умный режим: Claude, если доступен; затем подключённая онлайн-модель; если сети или ключа нет — офлайн-функции. Ключ хранится на этом устройстве.</small><div style="margin-top:8px"><button class="bt" id="ss">Сохранить</button><button class="bt g" id="sr">Сбросить прошивку</button></div></section>
+<h2>Обновления</h2><div class="card gl"><div id="uvs">Проверяй наличие новых версий Alëna AI.</div><button class="bt" id="uc">↻ Проверить обновления</button></div><h2>Движок ИИ</h2><select id="sp"><option value="auto" selected>Умный режим (онлайн + офлайн)</option><option value="gemini">Gemini API (бесплатный ключ)</option><option value="openai">OpenAI-совместимый (Ollama, Groq, OpenRouter)</option><option value="server">Сервер Alëna AI (защищённый ключ)</option><option value="offline">Офлайн-мини</option></select>
+<input id="sk" type="password" placeholder="API-ключ"><input id="su" placeholder="URL API, напр. https://твой-worker.workers.dev/v1"><input id="sm" placeholder="Модель (gemini-2.5-flash, llama3.1…)">
+<small style="color:var(--mu)">Для сервера Alëna AI укажи адрес своего Worker и токен доступа. Ключ настоящей языковой модели хранится только на сервере, не в приложении. В остальных режимах ключ провайдера хранится на этом устройстве.</small><div style="margin-top:8px"><button class="bt" id="ss">Сохранить</button><button class="bt g" id="sr">Сбросить прошивку</button></div></section>
 <section class="pg" id="p-chat"><div class="hd"><button class="ib gl" id="bk">‹</button><h1 id="ct"></h1></div><main id="mn"></main>
 <footer><textarea id="in" class="gl" rows="1" placeholder="Напиши Алёне…"></textarea><button id="go" aria-label="Отправить">➤</button></footer></section>
 </div>
@@ -146,6 +146,7 @@ async function ask(msgs,tools,onText){
    else if(CF.model&&CF.url)p='openai';
    else p='offline';
  }
+ if(p==='server')p='openai';
  const lastUser=([...msgs].reverse().find(x=>x.role==='user')||{}).content||'';
  if(p==='offline'){const r=offline(lastUser);onText&&onText({text:r});return r}
  const m=msgs.map(x=>({...x}));
@@ -246,7 +247,7 @@ async function send(txt){txt=(txt||'').trim();if(!txt||busy||!ac)return;const t=
  const ms=c.ms.slice(-16).map(m=>({...m}));while(ms[0].role!=='user')ms.shift();
  ms[0].content='[Инструкция: '+t.s+(t.id==='fw'?' Текущие вкладки: '+T.map(x=>x.id+'='+x.n).join(', ')+'.':'')+' Сейчас: '+new Date().toString()+'. Отвечай по-русски, если не просят иначе.]\n\n'+ms[0].content;
  try{const r=await ask(ms,t.id==='sec'?tools:undefined,({text})=>{if(t.id!=='fw'){b.innerHTML=md(text);$('#mn').scrollTop=1e9}});c.ms.push({role:'assistant',content:r});b.innerHTML=t.id==='fw'?fwApply(r):md(r)}
- catch(e){b.textContent='Не получилось ответить ('+(e&&(e.code||e.message)||'ошибка')+'). Внешние API (Gemini и др.) заблокированы в опубликованной странице: скачай файл и открой у себя.';c.ms.pop()}
+ catch(e){b.textContent='Не получилось ответить ('+(e&&(e.code||e.message)||'ошибка')+'). Проверь адрес сервера, токен и доступность модели.';c.ms.pop()}
  svC();busy=false;$('#go').disabled=false;$('#mn').scrollTop=1e9}
 document.querySelectorAll('#nav [data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
 $('#pl').onclick=()=>$('#pp').classList.contains('sh')?closePP():openPP();$('#ov').onclick=closePP;
