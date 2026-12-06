@@ -3,7 +3,7 @@ name: Release Alena AI
 on:
   push:
     tags:
-      - 'v*'
+      - 'Обновления-v*'
 
 permissions:
   contents: write
@@ -33,14 +33,16 @@ jobs:
           gradle-version: '8.9'
 
       - name: Validate release version
+        id: version
         shell: bash
         run: |
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          RELEASE_VERSION="${GITHUB_REF_NAME#Обновления-v}"
           APP_VERSION="$(grep -E "versionName ['\"]" app/build.gradle | sed -E "s/.*versionName ['\"]([^'\"]+)['\"].*/\\1/")"
-          if [ "$TAG_VERSION" != "$APP_VERSION" ]; then
-            echo "Tag version ($TAG_VERSION) does not match app/build.gradle versionName ($APP_VERSION)."
+          if [ "$RELEASE_VERSION" != "$APP_VERSION" ]; then
+            echo "Tag version ($RELEASE_VERSION) does not match app/build.gradle versionName ($APP_VERSION)."
             exit 1
           fi
+          echo "version=$RELEASE_VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Validate signing secrets and restore keystore
         env:
@@ -75,8 +77,13 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: Alëna AI v${{ github.ref_name }}
-          body_path: release-notes/v2.4.md
+          name: Alëna AI v${{ steps.version.outputs.version }}
+          body: |
+            ## Alëna AI v${{ steps.version.outputs.version }}
+
+            Автоматическая сборка Android-приложения из общей линии обновлений «Обновления».
+
+            **Файл:** AlenaAI.apk
           files: AlenaAI.apk
           fail_on_unmatched_files: true
           make_latest: true
