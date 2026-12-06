@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'Обновления-v*'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -77,6 +78,7 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: Обновления-v${{ steps.version.outputs.version }}
           name: Alëna AI v${{ steps.version.outputs.version }}
           body: |
             ## Alëna AI v${{ steps.version.outputs.version }}
