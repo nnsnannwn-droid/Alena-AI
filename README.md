@@ -25,7 +25,7 @@
 - Target SDK: 35
 - Java: 17
 - Gradle: 8.9
-- Текущая версия исходников: **4.3** (versionCode **15**)
+- Текущая версия исходников: **4.4** (versionCode **16**)
 
 API-ключи ИИ добавляй только в настройках самого приложения, не в файлы репозитория.
 
@@ -90,3 +90,46 @@ API-ключи ИИ добавляй только в настройках сам
 ## Версия 3.1 — веб-поиск
 
 Для интернет-поиска см. [инструкцию Worker](server/README.md). Требуется настроить секрет `TAVILY_API_KEY` в Cloudflare и выбрать серверный онлайн-движок. Офлайн-ядро не имеет доступа к интернету.
+
+
+## Версия 4.4 — аккаунт и генерация текста
+
+- Кнопки выбора режима общения скрыты, но их HTML и логика сохранены.
+- Над вкладками навигации размещена отдельная кнопка «Настройки».
+- На главной странице добавлена форма «Сгенерировать текст»: запрос отправляется в активный ИИ-движок и создаёт отдельный чат с результатом.
+- Добавлен вход по magic link: письмо открывается в браузере, Android возвращается в приложение по ссылке `alenaai://auth/callback`.
+- Добавлена облачная синхронизация чатов через Supabase. Данные разделены по пользователям с помощью Row Level Security.
+
+### Настройка облачного аккаунта Supabase (обязательно один раз)
+
+1. Создай проект в Supabase.
+2. В **Authentication → URL Configuration → Redirect URLs** добавь:
+   - `https://nnsnannwn-droid.github.io/Alena-AI/`
+   - `alenaai://auth/callback`
+3. В **Authentication → Providers → Email** включи вход по email / magic link.
+4. В **SQL Editor** выполни:
+
+```sql
+create table if not exists public.alena_user_data (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  chats jsonb not null default '[]'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.alena_user_data enable row level security;
+
+create policy "Users can access their own Alena data"
+on public.alena_user_data
+for all
+to authenticated
+using (auth.uid() = user_id)
+with check (auth.uid() = user_id);
+```
+
+5. Скопируй **Project URL** и публичный **anon / publishable key** (не service_role key).
+6. В приложении открой **Настройки → Облачный аккаунт и синхронизация**, вставь URL и публичный ключ и сохрани.
+7. Открой **Аккаунт**, введи почту и нажми **Войти через браузер**. Перейди по ссылке из письма.
+
+После входа чаты автоматически загружаются из облака и синхронизируются при изменениях. После удаления приложения сами облачные данные останутся в Supabase. После переустановки потребуется снова указать Project URL и публичный ключ (пока они не встроены в сборку), затем войти в тот же аккаунт.
+
+**Важно:** не вставляй в приложение или GitHub секретный `service_role` key. Используй только публичный ключ и включённые RLS-политики.
