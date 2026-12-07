@@ -78,6 +78,19 @@ body.menu-open .pill::before{width:min(92vw,440px);height:min(58vh,560px);top:ca
 #md .sheet{width:100%;height:82%;background:var(--card);border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:sl .35s}@keyframes sl{from{transform:translateY(100%)}}
 #md .top{display:flex;justify-content:space-between;padding:10px 14px;font-weight:600}#md .top button{border:0;background:none;color:var(--tx);font-size:18px}#md iframe{flex:1;border:0;background:#fff}
 #ts{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translate(-50%,-150%);z-index:10;background:var(--ac);color:#fff;padding:10px 18px;border-radius:16px;transition:transform .4s cubic-bezier(.2,.9,.3,1.3)}#ts.sh{transform:translate(-50%,0)}
+@property --alena-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes alenaEdge{to{--alena-angle:360deg}}
+/* Transparent glass controls with a moving neon contour */
+.pill.gl{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(var(--bl)) saturate(1.7);backdrop-filter:blur(var(--bl)) saturate(1.7)}
+.pill::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--alena-angle),transparent 0 25%,rgba(185,126,255,.95) 36%,rgba(75,220,255,.95) 48%,rgba(255,117,207,.9) 60%,transparent 72% 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:alenaEdge 6s linear infinite}
+.pill>button{background:transparent!important}
+#pp{background:var(--gl)!important;border-color:rgba(255,255,255,.22)!important;-webkit-backdrop-filter:blur(30px) saturate(1.65);backdrop-filter:blur(30px) saturate(1.65)}
+#pp::after{content:"";display:block;position:absolute;inset:0;z-index:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--alena-angle),transparent 0 25%,rgba(185,126,255,.95) 36%,rgba(75,220,255,.95) 48%,rgba(255,117,207,.9) 60%,transparent 72% 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:alenaEdge 6s linear infinite}
+#pp>b,#pg{position:relative;z-index:1}
+#pp .md{background:transparent!important;border-color:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:none}
+#pp .md:active{background:rgba(160,120,255,.12)!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.gl{background:rgba(18,12,30,.28);border-color:rgba(255,255,255,.16)}}
+:root[data-theme="dark"] .pill.gl{background:rgba(18,12,30,.28);border-color:rgba(255,255,255,.16)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .msg-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;opacity:.78}.msg-actions button{border:1px solid var(--gb);background:var(--gl);color:var(--mu);border-radius:9px;padding:3px 8px;font:11px system-ui;cursor:pointer}.msg-actions button:active{transform:scale(.96)}
 #mem-list{display:grid;gap:7px;margin-top:10px}.mem-row{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--gb);border-radius:12px;background:var(--gl);font-size:13px}.mem-row span{flex:1;overflow-wrap:anywhere}.mem-row button{border:0;background:transparent;color:var(--mu);font-size:18px;padding:2px 6px}.memory-empty{color:var(--mu);font-size:12px;padding:6px 2px}#backup-data{min-height:110px;resize:vertical;overflow:auto;font-family:ui-monospace,monospace}
@@ -159,7 +172,7 @@ const T=[
 let cur=T.find(x=>x.id==='sphere')||T[0],busy=false,sample=null,dl=null;const H={};
 (async()=>{try{sample=await claude.use('sample')}catch(e){}try{dl=await claude.use('downloads')}catch(e){}})();
 /* ===== Движок: единственная точка, где вызывается ИИ. Здесь можно подключить свою модель. ===== */
-let CF={p:'core',key:'',url:'http://localhost:11434/v1',model:''};try{Object.assign(CF,JSON.parse(localStorage.getItem('alena_cfg')||'{}'))}catch(e){}
+let CF={p:'auto',key:'',url:'http://localhost:11434/v1',model:''};try{Object.assign(CF,JSON.parse(localStorage.getItem('alena_cfg')||'{}'))}catch(e){}
 let FW=[];try{FW=JSON.parse(localStorage.getItem('alena_fw')||'[]')}catch(e){}
 const WD={'воскресенье':0,'понедельник':1,'вторник':2,'сред':3,'четверг':4,'пятниц':5,'суббот':6};
 /* Alëna Core Neural v2 — 100 признаков, 50 скрытых нейронов, 50 категорий. */
@@ -418,13 +431,15 @@ async function ask(msgs,tools,onText){
      }
    }catch(e){/* При сбое поиска продолжаем запрос к языковой модели без веб-контекста. */}
  }
+ // Единая инструкция повышает качество ответов подключённой языковой модели.
+ m.unshift({role:'system',content:'Ты Alëna AI — универсальный русскоязычный помощник. Отвечай на широкий круг вопросов: объясняй понятия, рассуждай, помогай с учёбой, программированием, творчеством, планированием и анализом текста. Сначала пойми задачу и контекст диалога; если данных мало — задай один конкретный уточняющий вопрос. Давай содержательные, структурированные ответы с примерами, когда это полезно. Не выдумывай факты, источники, результаты действий или актуальные данные. Если не уверен — прямо обозначь неопределённость. Для текущих фактов используй веб-результаты только если они действительно приложены к сообщению. Сохраняй контекст последних сообщений, не повторяй вопрос пользователя. Пиши на языке пользователя. Будь доброжелательной, ясной и практичной.'});
  if(tools&&m.length)m[0].content='Для записи напоминания добавь в конец ответа строку @@add {"title":"...","when":"YYYY-MM-DDTHH:MM"} (по строке на напоминание). '+m[0].content;
  let out;
  if(p==='gemini'){
    if(!CF.key)throw{code:'Добавь API-ключ Gemini в настройках'};
    const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+(CF.model||'gemini-2.5-flash')+':generateContent',{
      method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':CF.key},
-     body:JSON.stringify({contents:m.map(x=>({role:x.role==='user'?'user':'model',parts:[{text:x.content}]}))})
+     body:JSON.stringify({systemInstruction:{parts:[{text:m.filter(x=>x.role==='system').map(x=>x.content).join('\\n\\n')}]},contents:m.filter(x=>x.role!=='system').map(x=>({role:x.role==='user'?'user':'model',parts:[{text:x.content}]})),generationConfig:{temperature:0.7,maxOutputTokens:4096}})
    });
    const j=await response.json();if(!response.ok||j.error)throw{code:j.error?.message||('HTTP '+response.status)};
    out=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');
@@ -432,7 +447,7 @@ async function ask(msgs,tools,onText){
    if(!CF.url)throw{code:'Укажи URL OpenAI-совместимой модели'};
    const response=await fetch(CF.url.replace(/\/$/,'')+'/chat/completions',{
      method:'POST',headers:{'Content-Type':'application/json',...(CF.key?{Authorization:'Bearer '+CF.key}:{})},
-     body:JSON.stringify({model:CF.model||'llama3.1',messages:m})
+     body:JSON.stringify({model:CF.model||'llama3.1',messages:m,temperature:0.7,max_tokens:4096})
    });
    const j=await response.json();if(!response.ok||j.error)throw{code:j.error?.message||('HTTP '+response.status)};
    out=j.choices?.[0]?.message?.content||'Модель вернула пустой ответ.';
@@ -523,7 +538,7 @@ async function send(txt){txt=(txt||'').trim();if(!txt||busy||!ac)return;const t=
  const ch=$('#mn .chips');if(ch)ch.remove();
  c.ms.push({role:'user',content:txt});if(c.ti==='Новый чат')c.ti=txt.slice(0,48);c.t=Date.now();addMsg('u',txt,c.ms.length-1);$('#in').value='';$('#in').style.height='auto';
  const b=addMsg('a','',c.ms.length);b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';busy=true;$('#go').disabled=true;
- const ms=c.ms.slice(-16).map(m=>({...m}));while(ms[0].role!=='user')ms.shift();
+ const ms=c.ms.slice(-24).map(m=>({...m}));while(ms[0].role!=='user')ms.shift();
  ms[0].content='[Инструкция: '+t.s+(MEM.length?'\nПамять пользователя (учитывай только если уместно): '+MEM.map(x=>'• '+x).join('; '):'')+(t.id==='fw'?' Текущие вкладки: '+T.map(x=>x.id+'='+x.n).join(', ')+'.':'')+' Сейчас: '+new Date().toString()+'. Отвечай по-русски, если не просят иначе.]\n\n'+ms[0].content;
  try{const r=await ask(ms,t.id==='sec'?tools:undefined,({text})=>{if(t.id!=='fw'){b.innerHTML=md(text);$('#mn').scrollTop=1e9}});c.ms.push({role:'assistant',content:r});typeHTML(b,t.id==='fw'?fwApply(r):md(r))}
  catch(e){b.textContent='Не получилось ответить ('+(e&&(e.code||e.message)||'ошибка')+'). Проверь адрес сервера, токен и доступность модели.';c.ms.pop()}
