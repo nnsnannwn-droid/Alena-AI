@@ -18,10 +18,12 @@ import java.net.URL
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
+    private var pendingAuthUri: String? = null
 
     @Suppress("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        pendingAuthUri = intent?.dataString
         window.statusBarColor = Color.rgb(35, 18, 48)
         window.navigationBarColor = Color.rgb(20, 12, 32)
         webView = WebView(this)
@@ -35,11 +37,29 @@ class MainActivity : Activity() {
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         }
         webView.addJavascriptInterface(UpdateBridge(), "AlenaUpdates")
-        webView.webViewClient = WebViewClient()
+        webView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                val callback = pendingAuthUri ?: return
+                pendingAuthUri = null
+                webView.evaluateJavascript("window.handleAlenaAuthCallback && window.handleAlenaAuthCallback(${JSONObject.quote(callback)})", null)
+            }
+        }
         webView.webChromeClient = WebChromeClient()
         setContentView(webView)
         val page = assets.open("index.html").bufferedReader(Charsets.UTF_8).use { it.readText() }
         webView.loadDataWithBaseURL("https://appassets.androidplatform.net/", page, "text/html", "UTF-8", null)
+    }
+
+    override fun onNewIntent(intent: android.content.Intent?) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val callback = intent?.dataString ?: return
+        if (::webView.isInitialized) {
+            webView.evaluateJavascript("window.handleAlenaAuthCallback && window.handleAlenaAuthCallback(${JSONObject.quote(callback)})", null)
+        } else {
+            pendingAuthUri = callback
+        }
     }
 
     private fun report(message: String) {
