@@ -190,6 +190,33 @@ body.menu-open .pill::before{width:min(92vw,440px);height:min(58vh,560px);top:ca
 @keyframes navTapCover{0%{opacity:.95;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(13)}}
 @keyframes plusTap{45%{transform:rotate(90deg) scale(.72)}100%{transform:rotate(180deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){.boot-atom,.atom-core,.atom-orbit,.atom-node{animation:none!important}}
+
+/* 4.7 navigation layout: center the plus over the bar, not beside it */
+#nav{display:block;height:calc(78px + env(safe-area-inset-bottom,0px));padding:0;box-sizing:border-box}
+#nav .pill{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);width:auto;max-width:440px;margin:0 auto;padding:0 58px;box-sizing:border-box}
+#nav .pill>button{flex:1;min-width:0}
+#nav #pl{position:absolute;left:50%;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 11px);transform:translateX(-50%);width:68px;height:68px;margin:0;display:grid;place-items:center;z-index:3}
+#nav #pl svg{display:block;width:30px;height:30px;margin:0;position:relative;left:0;top:0;transform-origin:50% 50%}
+#nav #pl:active{transform:translateX(-50%) scale(.92)}
+#nav #pl.open{transform:translateX(-50%)}
+#nav #pl::after{inset:4px}
+#nav .pill>button{position:relative;isolation:isolate;border-radius:20px;transition:color .25s,transform .28s cubic-bezier(.2,.8,.2,1)}
+#nav .pill>button svg{width:24px;height:24px;transition:transform .35s cubic-bezier(.2,.8,.2,1),stroke-width .2s}
+#nav .pill>button[data-p="account"].nav-anim svg{animation:accountPop .52s ease}
+#nav .pill>button[data-p="home"].nav-anim svg{animation:homeBounce .52s cubic-bezier(.2,.8,.2,1)}
+#nav .pill>button[data-p="chats"].nav-anim svg{animation:chatTalk .55s ease}
+#nav .pill>button[data-p="search"].nav-anim svg{animation:searchSweep .55s ease}
+#nav #pl.nav-anim svg{animation:plusSpin .48s cubic-bezier(.2,.8,.2,1)}
+#nav .pill>button.nav-anim{color:var(--ac)}
+#nav .pill>button.nav-anim::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--ac);opacity:0;animation:iconRipple .5s ease;z-index:-1}
+@keyframes accountPop{50%{transform:translateY(-3px) scale(1.16)}}
+@keyframes homeBounce{35%{transform:translateY(-5px)}65%{transform:translateY(1px) scale(.92)}}
+@keyframes chatTalk{0%,100%{transform:scale(1)}25%{transform:scale(1.12) rotate(-7deg)}55%{transform:scale(1.12) rotate(7deg)}}
+@keyframes searchSweep{35%{transform:rotate(-18deg) scale(1.15)}70%{transform:rotate(12deg) scale(.95)}}
+@keyframes plusSpin{50%{transform:rotate(90deg) scale(.78)}}
+@keyframes iconRipple{0%{opacity:.3;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+@media(max-width:370px){#nav .pill{left:8px;right:8px;padding-left:48px;padding-right:48px}}
+@media(prefers-reduced-motion:reduce){#nav .pill>button svg,#nav #pl svg{animation:none!important;transition:none!important}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
 /* Nav press feedback */
 document.querySelectorAll('#nav .pill>button,#pl').forEach(button=>{
@@ -198,6 +225,14 @@ document.querySelectorAll('#nav .pill>button,#pl').forEach(button=>{
   void button.offsetWidth;
   button.classList.add('nav-tap');
   window.setTimeout(()=>button.classList.remove('nav-tap'),520);
+ },{passive:true});
+});
+
+/* Independent motion for each navigation action */
+document.querySelectorAll('#nav .pill>button,#nav #pl').forEach(button=>{
+ button.addEventListener('click',()=>{
+  button.classList.remove('nav-anim'); void button.offsetWidth; button.classList.add('nav-anim');
+  window.setTimeout(()=>button.classList.remove('nav-anim'),620);
  },{passive:true});
 });
 </script>
@@ -570,7 +605,7 @@ const tools=[{name:'add_reminder',description:'Записать напомина
 {name:'list_reminders',description:'Список записанных напоминаний',inputSchema:{type:'object',properties:{}},execute:()=>R.map(r=>new Date(r.t).toLocaleString('ru')+' '+r.title).join('; ')||'пусто'}];
 setInterval(()=>{const n=Date.now();R.forEach(r=>{if(!r.f&&r.t<=n){r.f=1;save();renderR();toast('⏰ '+r.title);try{if(Notification.permission==='granted')new Notification('Alëna AI',{body:r.title})}catch(e){}}})},15000);
 let tt;function toast(s){const t=$('#ts');t.textContent=s;t.classList.add('sh');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('sh'),5000)}
-const VER='4.6';
+const VER='4.7';
 const PAL=[['#c2338f','#7c4dff'],['#0aa5a5','#3b82f6'],['#e8590c','#f59f00'],['#2f9e44','#12b886'],['#495057','#868e96']];
 const NEWS=[{k:'ВЕРСИЯ',t:'Alëna AI '+VER,d:'Ядро Alëna Core v3: 50 000 связанных нейронных единиц, оптимизированных для Android; улучшена работа с языковыми моделями и памятью.'},{k:'ОБНОВЛЕНИЕ',t:'Прошивка',d:'Попроси Алёну добавить вкладку или сменить стиль — она перепишет себя.'},{k:'НОВОЕ',t:'Свой ИИ',d:'Подключи Gemini или Ollama в настройках: без подписок.'},{k:'СОВЕТ',t:'Секретарь',d:'«Запиши: К врачу 10:30 во вторник» — попадёт в календарь.'}];
 let CH=[],UI={th:'dark',ac:0,bl:22},ac=null;
