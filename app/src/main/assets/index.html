@@ -217,6 +217,37 @@ body.menu-open .pill::before{width:min(92vw,440px);height:min(58vh,560px);top:ca
 @keyframes iconRipple{0%{opacity:.3;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
 @media(max-width:370px){#nav .pill{left:8px;right:8px;padding-left:48px;padding-right:48px}}
 @media(prefers-reduced-motion:reduce){#nav .pill>button svg,#nav #pl svg{animation:none!important;transition:none!important}}
+
+/* Alena AI 4.8 — right aligned controls, tactile icons and expanding booster cards */
+#nav{display:block!important;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 12px)!important}
+#nav .pill{width:100%;max-width:440px;padding-right:76px;justify-content:space-between}
+#nav .pill::before{left:auto;right:14px;transform:none;top:-30px}
+#nav #pl{position:absolute!important;z-index:3;right:14px;top:-30px;left:auto;bottom:auto;margin:0!important;width:68px;height:68px;flex:none;border-radius:50%;display:grid;place-items:center}
+#nav #pl .ring{inset:0}
+#nav #pl:active{transform:scale(.91);filter:brightness(1.12)}
+#nav #pl:active svg{animation:plusPress .48s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes plusPress{0%{transform:rotate(0) scale(1)}45%{transform:rotate(95deg) scale(.72)}100%{transform:rotate(0) scale(1)}}
+#nav .pill>button{position:relative;overflow:visible}
+#nav .pill>button:active{transform:scale(.9);color:var(--ac)}
+#nav .pill>button:active svg{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ac) 75%,transparent))}
+#nav .pill>button[data-p="account"]:active svg{animation:iconAccount .52s cubic-bezier(.2,.9,.3,1.3)}
+#nav .pill>button[data-p="home"]:active svg{animation:iconHome .52s cubic-bezier(.2,.9,.3,1.3)}
+#nav .pill>button[data-p="chats"]:active svg{animation:iconChats .58s ease-in-out}
+#nav .pill>button[data-p="search"]:active svg{animation:iconSearch .55s ease-in-out}
+@keyframes iconAccount{0%,100%{transform:scale(1)}35%{transform:scale(1.25) translateY(-2px)}65%{transform:scale(.92)}}
+@keyframes iconHome{0%,100%{transform:translateY(0)}35%{transform:translateY(-5px)}65%{transform:translateY(1px)}}
+@keyframes iconChats{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}55%{transform:rotate(8deg)}80%{transform:rotate(-3deg)}}
+@keyframes iconSearch{0%{transform:rotate(0) scale(1)}45%{transform:rotate(75deg) scale(1.12)}100%{transform:rotate(0) scale(1)}}
+#booster-extra-wrap{margin-top:18px;padding-top:14px;border-top:1px solid var(--gb)}
+#booster-extra-label{display:block;margin-bottom:7px;color:var(--ac);font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+#booster-extra{margin:0;color:var(--tx);font-size:13px;line-height:1.65;white-space:pre-wrap}
+.booster-dialog{transform:none!important;opacity:1!important;will-change:transform,opacity;transform-origin:center center}
+#booster-modal{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nw{transform-origin:center center;will-change:transform}
+.nw:active{transform:scale(.965);filter:brightness(1.08)}
+@media(max-width:370px){#nav .pill{padding-right:70px}#nav #pl{right:10px;width:62px;height:62px}#nav .pill::before{right:10px;width:62px;height:62px}}
+@media(prefers-reduced-motion:reduce){#nav #pl:active svg,#nav .pill>button:active svg{animation:none!important}}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
 /* Nav press feedback */
 document.querySelectorAll('#nav .pill>button,#pl').forEach(button=>{
@@ -262,7 +293,7 @@ document.querySelectorAll('#nav .pill>button,#nav #pl').forEach(button=>{
 <div id="booster-modal" aria-hidden="true">
   <div class="booster-dialog gl" role="dialog" aria-modal="true" aria-labelledby="booster-title">
     <div class="booster-top"><span id="booster-kind"></span><button id="booster-close" aria-label="Закрыть">✕</button></div>
-    <h2 id="booster-title"></h2><p id="booster-description"></p>
+    <h2 id="booster-title"></h2><p id="booster-description"></p><div id="booster-extra-wrap"><span id="booster-extra-label">СОДЕРЖИМОЕ БУСТЕРА</span><p id="booster-extra"></p></div>
   </div>
 </div>
 <div id="ov"></div>
@@ -605,9 +636,9 @@ const tools=[{name:'add_reminder',description:'Записать напомина
 {name:'list_reminders',description:'Список записанных напоминаний',inputSchema:{type:'object',properties:{}},execute:()=>R.map(r=>new Date(r.t).toLocaleString('ru')+' '+r.title).join('; ')||'пусто'}];
 setInterval(()=>{const n=Date.now();R.forEach(r=>{if(!r.f&&r.t<=n){r.f=1;save();renderR();toast('⏰ '+r.title);try{if(Notification.permission==='granted')new Notification('Alëna AI',{body:r.title})}catch(e){}}})},15000);
 let tt;function toast(s){const t=$('#ts');t.textContent=s;t.classList.add('sh');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('sh'),5000)}
-const VER='4.7';
+const VER='4.8';
 const PAL=[['#c2338f','#7c4dff'],['#0aa5a5','#3b82f6'],['#e8590c','#f59f00'],['#2f9e44','#12b886'],['#495057','#868e96']];
-const NEWS=[{k:'ВЕРСИЯ',t:'Alëna AI '+VER,d:'Ядро Alëna Core v3: 50 000 связанных нейронных единиц, оптимизированных для Android; улучшена работа с языковыми моделями и памятью.'},{k:'ОБНОВЛЕНИЕ',t:'Прошивка',d:'Попроси Алёну добавить вкладку или сменить стиль — она перепишет себя.'},{k:'НОВОЕ',t:'Свой ИИ',d:'Подключи Gemini или Ollama в настройках: без подписок.'},{k:'СОВЕТ',t:'Секретарь',d:'«Запиши: К врачу 10:30 во вторник» — попадёт в календарь.'}];
+const NEWS=[{k:'ВЕРСИЯ',t:'Alëna AI '+VER,d:'Ядро Alëna Core v3: улучшена работа с языковыми моделями и памятью.',more:'В этом обновлении: обновлённая нижняя панель, кнопка создания чата справа, индивидуальные анимации нажатия и раскрытие карточек с подробностями.'},{k:'ОБНОВЛЕНИЕ',t:'Прошивка',d:'Попроси Алёну добавить вкладку или сменить стиль — она перепишет себя.',more:'Раздел описывает персонализацию интерфейса: новые вкладки, оформление и дополнительные элементы. Перед применением изменений можно изучить описание.'},{k:'НОВОЕ',t:'Свой ИИ',d:'Подключи Gemini или Ollama в настройках: без подписок.',more:'Можно указать совместимый сервер или провайдера модели в настройках. Доступность, скорость и условия использования зависят от выбранного сервиса.'},{k:'СОВЕТ',t:'Секретарь',d:'«Запиши: К врачу 10:30 во вторник» — попадёт в календарь.',more:'Используй Алёну, чтобы формулировать напоминания и планы обычным языком. Перед важным событием проверь дату и время.'}];
 let CH=[],UI={th:'dark',ac:0,bl:22},ac=null;
 let CLOUD={url:'',key:''},cloudClient=null,cloudUser=null,cloudSyncTimer=null;
 try{Object.assign(CLOUD,JSON.parse(localStorage.getItem('alena_cloud_cfg')||'{}'))}catch(e){}
@@ -642,9 +673,9 @@ function rows(el,list){el.textContent='';if(!list.length){const e=document.creat
   d.onclick=e=>{if(e.target.classList.contains('x')){CH=CH.filter(z=>z!==c);svC();rows(el,list.filter(z=>z!==c));return}openChat(c)};el.append(d)})}
 function go(p,fromBack){if(p!==currentPage){if(!fromBack){pageHistory.push(currentPage);if(pageHistory.length>30)pageHistory.shift()}currentPage=p}document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));document.querySelectorAll('#nav [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.body.classList.toggle('inchat',p==='chat');closePP();
  if(p==='home')renderHome();if(p==='chats')rows($('#cl2'),CH);if(p==='search')doSearch();if(p==='account')renderAcc();if(p==='settings')renderSet()}
-function openBooster(n){$('#booster-kind').textContent=n.k;$('#booster-title').textContent=n.t;$('#booster-description').textContent=n.d;const m=$('#booster-modal');m.classList.add('sh');m.setAttribute('aria-hidden','false')}
+function openBooster(n,source){$('#booster-kind').textContent=n.k;$('#booster-title').textContent=n.t;$('#booster-description').textContent=n.d;$('#booster-extra').textContent=n.more||'В карточке собрана основная информация об этом обновлении.';const m=$('#booster-modal'),d=m.querySelector('.booster-dialog'),from=source&&source.getBoundingClientRect?source.getBoundingClientRect():null;m.classList.add('sh');m.setAttribute('aria-hidden','false');if(from){requestAnimationFrame(()=>{const to=d.getBoundingClientRect();if(!to.width||!to.height)return;const dx=from.left+from.width/2-(to.left+to.width/2),dy=from.top+from.height/2-(to.top+to.height/2),sx=Math.max(.08,from.width/to.width),sy=Math.max(.08,from.height/to.height);d.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',borderRadius:'22px',opacity:.88},{transform:'translate(0,0) scale(1,1)',borderRadius:'26px',opacity:1}],{duration:560,easing:'cubic-bezier(.2,.9,.25,1.15)'})})}}
 function closeBooster(){const m=$('#booster-modal');m.classList.remove('sh');m.setAttribute('aria-hidden','true')}
-function renderHome(){$('#hv').textContent='версия '+VER;const b=$('#bo');b.textContent='';NEWS.forEach((n,i)=>{const d=document.createElement('div');d.className='nw';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','Подробнее: '+n.t);d.style.background='linear-gradient(135deg,'+PAL[i%4][0]+','+PAL[i%4][1]+')';d.style.animationDelay=i*.1+'s';d.innerHTML='<small></small><b></b><p></p>';d.children[0].textContent=n.k;d.children[1].textContent=n.t;d.children[2].textContent=n.d;d.onclick=()=>openBooster(n);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBooster(n)}};b.append(d)});rows($('#hr'),CH.slice(-3))}
+function renderHome(){$('#hv').textContent='версия '+VER;const b=$('#bo');b.textContent='';NEWS.forEach((n,i)=>{const d=document.createElement('div');d.className='nw';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','Подробнее: '+n.t);d.style.background='linear-gradient(135deg,'+PAL[i%4][0]+','+PAL[i%4][1]+')';d.style.animationDelay=i*.1+'s';d.innerHTML='<small></small><b></b><p></p>';d.children[0].textContent=n.k;d.children[1].textContent=n.t;d.children[2].textContent=n.d;d.onclick=()=>openBooster(n,d);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBooster(n,d)}};b.append(d)});rows($('#hr'),CH.slice(-3))}
 function doSearch(){const q=$('#sq').value.trim().toLowerCase();rows($('#sl'),q?CH.filter(c=>c.ti.toLowerCase().includes(q)||c.ms.some(m=>m.content.toLowerCase().includes(q))):CH)}
 function renderAcc(){$('#an').value=localStorage.getItem('alena_name')||'';$('#st1').textContent='Чатов: '+CH.length+' · Напоминаний: '+R.length+' · Версия '+VER;renderR();renderAuth()}
 function renderSet(){renderMemory();$('#cloud-url').value=CLOUD.url;$('#cloud-key').value=CLOUD.key;$('#sp').value=CF.p;$('#sk').value=CF.key;$('#su').value=CF.url;$('#sm').value=CF.model;$('#bl2').value=UI.bl;
