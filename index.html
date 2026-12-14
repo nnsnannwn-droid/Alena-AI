@@ -222,7 +222,7 @@ body.menu-open .pill::before{width:min(92vw,440px);height:min(58vh,560px);top:ca
 #nav{display:block!important;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 12px)!important}
 #nav .pill{width:100%;max-width:440px;padding-right:76px;justify-content:space-between}
 #nav .pill::before{left:auto;right:14px;transform:none;top:-30px}
-#nav #pl{position:absolute!important;z-index:3;right:14px;top:-30px;left:auto;bottom:auto;margin:0!important;width:68px;height:68px;flex:none;border-radius:50%;display:grid;place-items:center}
+#nav #pl{pointer-events:auto!important;position:absolute!important;z-index:3;right:14px;top:-30px;left:auto;bottom:auto;margin:0!important;width:68px;height:68px;flex:none;border-radius:50%;display:grid;place-items:center}
 #nav #pl .ring{inset:0}
 #nav #pl:active{transform:scale(.91);filter:brightness(1.12)}
 #nav #pl:active svg{animation:plusPress .48s cubic-bezier(.2,.9,.3,1.3)}
